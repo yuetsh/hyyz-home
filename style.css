@@ -691,6 +691,51 @@ html[data-theme="dark"]:not([data-design-theme="terminal"])
   }
 }
 
+@keyframes nier-glitch {
+  0%,
+  86%,
+  100% {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+    text-shadow: none;
+  }
+  87% {
+    transform: translateX(3px);
+    clip-path: inset(15% 0 70% 0);
+    text-shadow:
+      -2px 0 rgba(255, 0, 60, 0.8),
+      2px 0 rgba(0, 180, 255, 0.8);
+  }
+  89% {
+    transform: translateX(-2px);
+    clip-path: inset(60% 0 10% 0);
+    text-shadow:
+      2px 0 rgba(255, 0, 60, 0.6),
+      -1px 0 rgba(0, 180, 255, 0.6);
+  }
+  91% {
+    transform: translateX(1px);
+    clip-path: inset(35% 0 45% 0);
+    text-shadow: -1px 0 rgba(255, 0, 60, 0.4);
+  }
+  93% {
+    transform: none;
+    clip-path: inset(0 0 0 0);
+    text-shadow: none;
+  }
+}
+
+@keyframes nier-scan {
+  0% {
+    top: 0;
+    opacity: 0.9;
+  }
+  100% {
+    top: calc(100% - 2px);
+    opacity: 0;
+  }
+}
+
 html[data-design-theme="terminal"] body {
   font-family:
     ui-monospace, "JetBrains Mono", "Fira Code", "VT323", Menlo, Consolas,
@@ -2233,12 +2278,16 @@ html[data-theme="dark"][data-design-theme="persona-5"] {
 
   --page-gradient: #0a0a0a;
   --page-texture:
-    linear-gradient(
-      135deg,
-      rgba(255, 31, 45, 0.22) 0 14%,
-      transparent 14% 100%
+    repeating-linear-gradient(
+      -58deg,
+      transparent 0px 16px,
+      rgba(255, 31, 45, 0.055) 16px 18px
     ),
-    linear-gradient(315deg, rgba(255, 255, 255, 0.08) 0 9%, transparent 9% 100%);
+    linear-gradient(
+      -58deg,
+      rgba(255, 31, 45, 0.32) 0% 26%,
+      rgba(255, 31, 45, 0.03) 26% 100%
+    );
   --title-gradient: linear-gradient(
     135deg,
     #ffffff 0%,
@@ -2253,7 +2302,7 @@ html[data-theme="dark"][data-design-theme="persona-5"] {
 }
 
 html[data-theme="dark"][data-design-theme="persona-5"] body::before {
-  background-size: 100% 100%;
+  background-size: auto, 100% 100%;
 }
 
 html[data-theme="dark"][data-design-theme="persona-5"] .title {
@@ -2368,6 +2417,11 @@ html[data-theme="dark"][data-design-theme="persona-5"] .card:focus {
   color: #ffffff;
   transform: translateY(-4px) rotate(0deg);
   box-shadow: 10px 10px 0 rgba(var(--accent-rgb), 0.92);
+}
+
+html[data-theme="dark"][data-design-theme="persona-5"] .card:hover::before,
+html[data-theme="dark"][data-design-theme="persona-5"] .card:focus::before {
+  background: #ffffff;
 }
 
 html[data-theme="dark"][data-design-theme="persona-5"] .card:hover h2,
