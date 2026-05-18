@@ -8,11 +8,13 @@ const DESIGN_THEMES = [
   "minecraft",
   "persona-5",
   "nier-automata",
+  "eva",
 ]
 const FORCED_DARK_DESIGN_THEMES = new Set([
   "terminal",
   "cyberpunk",
   "persona-5",
+  "eva",
 ])
 const THEME_BEFORE_FORCED_KEY = "themeBeforeForcedDark"
 
