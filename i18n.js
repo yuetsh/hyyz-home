@@ -144,6 +144,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "我的世界",
     "persona-5": "女神异闻录 5",
     "nier-automata": "尼尔：机械纪元",
+    eva: "新世纪福音战士",
   },
   "zh-Hant": {
     fluent: "Fluent",
@@ -155,6 +156,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "我的世界",
     "persona-5": "女神異聞錄 5",
     "nier-automata": "尼爾：機械紀元",
+    eva: "新世紀福音戰士",
   },
   en: {
     fluent: "Fluent",
@@ -166,6 +168,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "Minecraft",
     "persona-5": "Persona 5",
     "nier-automata": "NieR: Automata",
+    eva: "Evangelion",
   },
   ja: {
     fluent: "Fluent",
@@ -177,6 +180,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "マインクラフト",
     "persona-5": "ペルソナ5",
     "nier-automata": "ニーア オートマタ",
+    eva: "エヴァンゲリオン",
   },
   ko: {
     fluent: "Fluent",
@@ -188,6 +192,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "마인크래프트",
     "persona-5": "페르소나 5",
     "nier-automata": "니어: 오토마타",
+    eva: "에반게리온",
   },
   wenyan: {
     fluent: "流光",
@@ -199,6 +204,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "方块世界",
     "persona-5": "异闻录五",
     "nier-automata": "机械纪元",
+    eva: "福音战士",
   },
   mars: {
     fluent: "流↗光",
@@ -210,6 +216,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "我↗的★世界",
     "persona-5": "女↘神★异闻5",
     "nier-automata": "机↗械★纪元",
+    eva: "福↗音★战士",
   },
   garbled: {
     fluent: "◼è▦",
@@ -221,6 +228,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "▤◼▦è屯",
     "persona-5": "▦¥◼ç5",
     "nier-automata": "▦¥◼ç",
+    eva: "▦◼§ç",
   },
   bin: {
     fluent: "0101",
@@ -232,6 +240,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "0101010",
     "persona-5": "01010101",
     "nier-automata": "01001110",
+    eva: "01000101",
   },
   meow: {
     fluent: "喵喵",
@@ -243,6 +252,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "喵喵喵",
     "persona-5": "喵喵喵喵喵",
     "nier-automata": "喵喵喵喵",
+    eva: "喵喵喵喵",
   },
   emoji: {
     fluent: "💧",
@@ -254,6 +264,7 @@ export const DESIGN_THEME_LABELS = {
     minecraft: "⛏️",
     "persona-5": "🎭",
     "nier-automata": "🤖",
+    eva: "🔶",
   },
 }
 
