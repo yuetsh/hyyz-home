@@ -2302,7 +2302,9 @@ html[data-theme="dark"][data-design-theme="persona-5"] {
 }
 
 html[data-theme="dark"][data-design-theme="persona-5"] body::before {
-  background-size: auto, 100% 100%;
+  background-size:
+    auto,
+    100% 100%;
 }
 
 html[data-theme="dark"][data-design-theme="persona-5"] .title {
@@ -2475,7 +2477,12 @@ html[data-theme="dark"][data-design-theme="nier-automata"] {
       transparent 0px 3px,
       rgba(200, 169, 110, 0.018) 3px 4px
     );
-  --title-gradient: linear-gradient(90deg, #c8a96e 0%, #ffffff 50%, #c8a96e 100%);
+  --title-gradient: linear-gradient(
+    90deg,
+    #c8a96e 0%,
+    #ffffff 50%,
+    #c8a96e 100%
+  );
 
   --control-bg: rgba(8, 8, 6, 0.92);
   --control-border: rgba(200, 169, 110, 0.5);
@@ -2500,7 +2507,8 @@ html[data-theme="dark"][data-design-theme="nier-automata"] .theme-toggle {
   transition: all 80ms steps(2, end);
 }
 
-html[data-theme="dark"][data-design-theme="nier-automata"] .design-theme-button:hover,
+html[data-theme="dark"][data-design-theme="nier-automata"]
+  .design-theme-button:hover,
 html[data-theme="dark"][data-design-theme="nier-automata"] .theme-toggle:hover {
   background: var(--accent);
   border-color: var(--accent);
@@ -2565,10 +2573,14 @@ html[data-theme="dark"][data-design-theme="nier-automata"] .card::before {
     linear-gradient(var(--accent), var(--accent)) top left / 1px 12px no-repeat,
     linear-gradient(var(--accent), var(--accent)) top right / 12px 1px no-repeat,
     linear-gradient(var(--accent), var(--accent)) top right / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 1px 12px no-repeat;
+    linear-gradient(var(--accent), var(--accent)) bottom left / 12px 1px
+      no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 1px 12px
+      no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 12px 1px
+      no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 1px 12px
+      no-repeat;
   opacity: 0;
   pointer-events: none;
   z-index: 1;
@@ -2640,7 +2652,8 @@ html[data-theme="dark"][data-design-theme="nier-automata"] .beian a:hover {
     animation: none !important;
   }
   html[data-theme="dark"][data-design-theme="nier-automata"] .card,
-  html[data-theme="dark"][data-design-theme="nier-automata"] .design-theme-button,
+  html[data-theme="dark"][data-design-theme="nier-automata"]
+    .design-theme-button,
   html[data-theme="dark"][data-design-theme="nier-automata"] .theme-toggle {
     transition-duration: 0.01ms !important;
   }
@@ -2672,7 +2685,12 @@ html[data-theme="light"][data-design-theme="nier-automata"] {
       transparent 0px 4px,
       rgba(42, 31, 14, 0.025) 4px 5px
     );
-  --title-gradient: linear-gradient(90deg, #8b6914 0%, #2a1f0e 50%, #8b6914 100%);
+  --title-gradient: linear-gradient(
+    90deg,
+    #8b6914 0%,
+    #2a1f0e 50%,
+    #8b6914 100%
+  );
 
   --control-bg: rgba(237, 232, 223, 0.95);
   --control-border: rgba(139, 105, 20, 0.45);
@@ -2686,7 +2704,8 @@ html[data-theme="light"][data-design-theme="nier-automata"] .title {
   text-transform: uppercase;
 }
 
-html[data-theme="light"][data-design-theme="nier-automata"] .design-theme-button,
+html[data-theme="light"][data-design-theme="nier-automata"]
+  .design-theme-button,
 html[data-theme="light"][data-design-theme="nier-automata"] .theme-toggle {
   border-radius: 0;
   border-width: 1px;
@@ -2696,8 +2715,10 @@ html[data-theme="light"][data-design-theme="nier-automata"] .theme-toggle {
   transition: all 80ms steps(2, end);
 }
 
-html[data-theme="light"][data-design-theme="nier-automata"] .design-theme-button:hover,
-html[data-theme="light"][data-design-theme="nier-automata"] .theme-toggle:hover {
+html[data-theme="light"][data-design-theme="nier-automata"]
+  .design-theme-button:hover,
+html[data-theme="light"][data-design-theme="nier-automata"]
+  .theme-toggle:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: #ede8df;
@@ -2759,10 +2780,14 @@ html[data-theme="light"][data-design-theme="nier-automata"] .card::before {
     linear-gradient(var(--accent), var(--accent)) top left / 1px 12px no-repeat,
     linear-gradient(var(--accent), var(--accent)) top right / 12px 1px no-repeat,
     linear-gradient(var(--accent), var(--accent)) top right / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 1px 12px no-repeat;
+    linear-gradient(var(--accent), var(--accent)) bottom left / 12px 1px
+      no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 1px 12px
+      no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 12px 1px
+      no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 1px 12px
+      no-repeat;
   opacity: 0;
   pointer-events: none;
   z-index: 1;
@@ -2802,7 +2827,8 @@ html[data-theme="light"][data-design-theme="nier-automata"] .card:focus {
 }
 
 html[data-theme="light"][data-design-theme="nier-automata"] .card:hover::before,
-html[data-theme="light"][data-design-theme="nier-automata"] .card:focus::before {
+html[data-theme="light"][data-design-theme="nier-automata"]
+  .card:focus::before {
   opacity: 0.8;
 }
 
@@ -2831,7 +2857,8 @@ html[data-theme="light"][data-design-theme="nier-automata"] .beian a:hover {
 
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="light"][data-design-theme="nier-automata"] .card,
-  html[data-theme="light"][data-design-theme="nier-automata"] .design-theme-button,
+  html[data-theme="light"][data-design-theme="nier-automata"]
+    .design-theme-button,
   html[data-theme="light"][data-design-theme="nier-automata"] .theme-toggle {
     transition-duration: 0.01ms !important;
   }
