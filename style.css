@@ -3044,48 +3044,94 @@ html[data-design-theme="eva"] body::after {
 }
 
 html[data-design-theme="eva"] .title {
-  font-weight: 700;
+  max-width: min(920px, 100%);
+  color: transparent;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  animation: nerv-flicker 8s infinite;
+  text-shadow:
+    4px 0 rgba(255, 122, 26, 0.9),
+    -2px 0 rgba(91, 47, 154, 0.9),
+    0 0 28px rgba(141, 214, 43, 0.36);
+  animation: eva-unit01-glitch 7s steps(2, end) infinite;
 }
 
 html[data-design-theme="eva"] .design-theme-button,
 html[data-design-theme="eva"] .theme-toggle {
   border-radius: 0;
   border-width: 1px;
-  font-weight: 600;
+  background:
+    linear-gradient(90deg, rgba(255, 122, 26, 0.26) 0 5px, transparent 5px),
+    var(--control-bg);
+  box-shadow:
+    0 0 16px rgba(141, 214, 43, 0.1),
+    inset 0 0 0 1px rgba(255, 122, 26, 0.08);
+  color: var(--control-fg);
+  font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: all 80ms steps(2, end);
+  transition:
+    background-color 90ms steps(2, end),
+    border-color 90ms steps(2, end),
+    color 90ms steps(2, end),
+    box-shadow 90ms steps(2, end),
+    transform 90ms steps(2, end);
+}
+
+html[data-design-theme="eva"] .design-theme-button {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+html[data-design-theme="eva"] .theme-toggle {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
 }
 
 html[data-design-theme="eva"] .design-theme-button:hover,
-html[data-design-theme="eva"] .theme-toggle:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #050505;
+html[data-design-theme="eva"] .theme-toggle:hover,
+html[data-design-theme="eva"] .design-theme-button:focus-visible,
+html[data-design-theme="eva"] .theme-toggle:focus-visible {
+  background:
+    linear-gradient(90deg, var(--eva-orange) 0 5px, transparent 5px),
+    rgba(141, 214, 43, 0.16);
+  border-color: var(--eva-green);
+  box-shadow:
+    0 0 22px rgba(141, 214, 43, 0.22),
+    inset 0 0 0 1px rgba(255, 122, 26, 0.28);
+  color: var(--eva-text);
+}
+
+html[data-design-theme="eva"] .design-theme-button::after {
+  color: var(--eva-orange);
 }
 
 html[data-design-theme="eva"] .design-theme-list {
   border-radius: 0;
   border: 1px solid var(--control-border);
-  background: var(--control-bg);
+  background: rgba(12, 7, 20, 0.98);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(141, 214, 43, 0.12);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
 
 html[data-design-theme="eva"] .design-theme-list [role="option"] {
   border-radius: 0;
-  font-weight: 600;
+  color: var(--eva-muted);
+  font-weight: 700;
   letter-spacing: 0.08em;
-  transition: all 60ms steps(2, end);
+  transition:
+    background-color 70ms steps(2, end),
+    color 70ms steps(2, end);
 }
 
 html[data-design-theme="eva"] .design-theme-list [role="option"]:hover,
 html[data-design-theme="eva"]
   .design-theme-list
   [role="option"][aria-selected="true"] {
-  background: var(--accent);
-  color: #050505;
+  background:
+    linear-gradient(90deg, var(--eva-orange) 0 5px, transparent 5px),
+    rgba(141, 214, 43, 0.18);
+  color: var(--eva-text);
 }
 
 html[data-design-theme="eva"] .card {
