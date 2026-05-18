@@ -736,33 +736,50 @@ html[data-theme="dark"]:not([data-design-theme="terminal"])
   }
 }
 
-@keyframes nerv-flicker {
+@keyframes eva-unit01-glitch {
   0%,
   100% {
     opacity: 1;
-    text-shadow: none;
+    transform: translate3d(0, 0, 0);
+    text-shadow:
+      4px 0 rgba(255, 122, 26, 0.9),
+      -2px 0 rgba(91, 47, 154, 0.9),
+      0 0 28px rgba(141, 214, 43, 0.36);
   }
   2% {
-    opacity: 0.6;
-    text-shadow: 0 0 8px rgba(217, 78, 0, 0.9);
+    opacity: 0.72;
+    transform: translate3d(2px, 0, 0);
+    text-shadow:
+      -5px 0 rgba(255, 122, 26, 0.9),
+      3px 0 rgba(141, 214, 43, 0.7),
+      0 0 34px rgba(141, 214, 43, 0.5);
   }
   4% {
     opacity: 1;
-    text-shadow: 0 0 4px rgba(217, 78, 0, 0.6);
+    transform: translate3d(-1px, 0, 0);
   }
-  6% {
-    opacity: 0.85;
-  }
-  8% {
+  6%,
+  92% {
     opacity: 1;
-    text-shadow: none;
+    transform: translate3d(0, 0, 0);
+  }
+  94% {
+    opacity: 0.82;
+    transform: translate3d(1px, 0, 0);
+  }
+  96% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes nerv-scan {
+@keyframes eva-unit01-scan {
   0% {
     top: 0;
-    opacity: 0.9;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
   }
   100% {
     top: calc(100% - 2px);
