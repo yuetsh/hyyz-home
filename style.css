@@ -2649,6 +2649,197 @@ html[data-theme="dark"][data-design-theme="nier-automata"] .beian a:hover {
   }
 }
 
+/* ─── NieR: Automata — light (archive) ─── */
+
+html[data-theme="light"][data-design-theme="nier-automata"] {
+  color-scheme: light;
+
+  --accent: #8b6914;
+  --accent-rgb: 139, 105, 20;
+  --accent-2: #2a1f0e;
+  --accent-3: #4a3520;
+  --accent-secondary-rgb: 42, 31, 14;
+
+  --page-gradient: #ede8df;
+  --page-texture:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px 3px,
+      rgba(42, 31, 14, 0.03) 3px 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px 4px,
+      rgba(42, 31, 14, 0.025) 4px 5px
+    );
+  --title-gradient: linear-gradient(90deg, #8b6914 0%, #2a1f0e 50%, #8b6914 100%);
+
+  --control-bg: rgba(237, 232, 223, 0.95);
+  --control-border: rgba(139, 105, 20, 0.45);
+  --control-inset: rgba(139, 105, 20, 0.06);
+  --control-fg: #2a1f0e;
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .title {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .design-theme-button,
+html[data-theme="light"][data-design-theme="nier-automata"] .theme-toggle {
+  border-radius: 0;
+  border-width: 1px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 80ms steps(2, end);
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .design-theme-button:hover,
+html[data-theme="light"][data-design-theme="nier-automata"] .theme-toggle:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ede8df;
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .design-theme-list {
+  border-radius: 0;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"]
+  .design-theme-list
+  [role="option"] {
+  border-radius: 0;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: all 60ms steps(2, end);
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme="light"][data-design-theme="nier-automata"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--accent);
+  color: #ede8df;
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card {
+  clip-path: polygon(
+    14px 0%,
+    calc(100% - 14px) 0%,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0% calc(100% - 14px),
+    0% 14px
+  );
+  background: rgba(237, 232, 223, 0.95);
+  border: 1px solid rgba(139, 105, 20, 0.3);
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 4px 16px rgba(42, 31, 14, 0.1);
+  transition: all 120ms steps(3, end);
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 12px 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / 1px 12px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 12px 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 1px 12px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 12px 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 1px 12px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 12px 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 1px 12px no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 150ms steps(3, end);
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(139, 105, 20, 0.8);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card h2 {
+  color: #2a1f0e;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card p {
+  color: rgba(42, 31, 14, 0.65);
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card:hover,
+html[data-theme="light"][data-design-theme="nier-automata"] .card:focus {
+  border-color: rgba(139, 105, 20, 0.7);
+  box-shadow:
+    0 0 12px rgba(139, 105, 20, 0.12),
+    0 8px 24px rgba(42, 31, 14, 0.15);
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card:hover::before,
+html[data-theme="light"][data-design-theme="nier-automata"] .card:focus::before {
+  opacity: 0.8;
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card:hover::after,
+html[data-theme="light"][data-design-theme="nier-automata"] .card:focus::after {
+  animation: nier-scan 0.4s steps(20, end) forwards;
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card:hover h2,
+html[data-theme="light"][data-design-theme="nier-automata"] .card:focus h2 {
+  color: var(--accent);
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .card:hover p,
+html[data-theme="light"][data-design-theme="nier-automata"] .card:focus p {
+  color: rgba(42, 31, 14, 0.85);
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .beian a {
+  color: rgba(42, 31, 14, 0.5);
+}
+
+html[data-theme="light"][data-design-theme="nier-automata"] .beian a:hover {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"][data-design-theme="nier-automata"] .card,
+  html[data-theme="light"][data-design-theme="nier-automata"] .design-theme-button,
+  html[data-theme="light"][data-design-theme="nier-automata"] .theme-toggle {
+    transition-duration: 0.01ms !important;
+  }
+  html[data-theme="light"][data-design-theme="nier-automata"] .card::after {
+    animation: none !important;
+  }
+}
+
 html[data-theme][data-design-theme] .theme-toggle:disabled,
 html[data-theme][data-design-theme] .theme-toggle[aria-disabled="true"] {
   cursor: not-allowed;
