@@ -3079,11 +3079,25 @@ html[data-design-theme="eva"] .theme-toggle {
 }
 
 html[data-design-theme="eva"] .design-theme-button {
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
 }
 
 html[data-design-theme="eva"] .theme-toggle {
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
 }
 
 html[data-design-theme="eva"] .design-theme-button:hover,
@@ -3111,7 +3125,14 @@ html[data-design-theme="eva"] .design-theme-list {
   box-shadow:
     0 14px 32px rgba(0, 0, 0, 0.55),
     0 0 20px rgba(141, 214, 43, 0.12);
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
 }
 
 html[data-design-theme="eva"] .design-theme-list [role="option"] {
@@ -3146,7 +3167,14 @@ html[data-design-theme="eva"] .card {
     inset 5px 0 0 rgba(255, 122, 26, 0.86),
     0 0 18px rgba(141, 214, 43, 0.08),
     0 10px 28px rgba(0, 0, 0, 0.58);
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
   overflow: hidden;
   position: relative;
   transition:
@@ -3176,14 +3204,13 @@ html[data-design-theme="eva"] .card::before {
       no-repeat,
     linear-gradient(var(--eva-green), var(--eva-green)) top right / 2px 22px
       no-repeat,
-    linear-gradient(var(--eva-orange), var(--eva-orange)) bottom left / 22px
-      2px no-repeat,
-    linear-gradient(var(--eva-orange), var(--eva-orange)) bottom left / 2px
-      22px no-repeat,
-    linear-gradient(var(--eva-green), var(--eva-green)) bottom right / 22px
-      2px no-repeat,
-    linear-gradient(var(--eva-green), var(--eva-green)) bottom right / 2px
-      22px
+    linear-gradient(var(--eva-orange), var(--eva-orange)) bottom left / 22px 2px
+      no-repeat,
+    linear-gradient(var(--eva-orange), var(--eva-orange)) bottom left / 2px 22px
+      no-repeat,
+    linear-gradient(var(--eva-green), var(--eva-green)) bottom right / 22px 2px
+      no-repeat,
+    linear-gradient(var(--eva-green), var(--eva-green)) bottom right / 2px 22px
       no-repeat;
   opacity: 0.42;
   pointer-events: none;
@@ -3222,9 +3249,7 @@ html[data-design-theme="eva"] .card p {
 }
 
 html[data-design-theme="eva"] .card .title-icon img {
-  filter:
-    drop-shadow(0 0 6px rgba(141, 214, 43, 0.16))
-    saturate(1.08);
+  filter: drop-shadow(0 0 6px rgba(141, 214, 43, 0.16)) saturate(1.08);
 }
 
 html[data-design-theme="eva"] .card:hover,
@@ -3328,7 +3353,14 @@ html[data-design-theme="eva"] .beian a:hover {
   }
 
   html[data-design-theme="eva"] .card {
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      10px 100%,
+      0 calc(100% - 10px)
+    );
   }
 }
 
