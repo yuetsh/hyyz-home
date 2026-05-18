@@ -1834,10 +1834,10 @@ html[data-theme="dark"][data-design-theme="animal-crossing"] .beian a:hover {
 
 @keyframes ac-bg-scroll {
   0% {
-    background-position: 100% 0%;
+    background-position: 0px 0px;
   }
   100% {
-    background-position: 0% 100%;
+    background-position: 1012px 1012px;
   }
 }
 
