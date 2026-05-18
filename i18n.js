@@ -143,6 +143,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "动森",
     minecraft: "我的世界",
     "persona-5": "女神异闻录 5",
+    "nier-automata": "尼尔：机械纪元",
   },
   "zh-Hant": {
     fluent: "Fluent",
@@ -153,6 +154,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "動森",
     minecraft: "我的世界",
     "persona-5": "女神異聞錄 5",
+    "nier-automata": "尼爾：機械紀元",
   },
   en: {
     fluent: "Fluent",
@@ -163,6 +165,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "Animal Crossing",
     minecraft: "Minecraft",
     "persona-5": "Persona 5",
+    "nier-automata": "NieR: Automata",
   },
   ja: {
     fluent: "Fluent",
@@ -173,6 +176,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "どうぶつの森",
     minecraft: "マインクラフト",
     "persona-5": "ペルソナ5",
+    "nier-automata": "ニーア オートマタ",
   },
   ko: {
     fluent: "Fluent",
@@ -183,6 +187,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "동물의 숲",
     minecraft: "마인크래프트",
     "persona-5": "페르소나 5",
+    "nier-automata": "니어: 오토마타",
   },
   wenyan: {
     fluent: "流光",
@@ -193,6 +198,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "森友",
     minecraft: "方块世界",
     "persona-5": "异闻录五",
+    "nier-automata": "机械纪元",
   },
   mars: {
     fluent: "流↗光",
@@ -203,6 +209,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "动↗森★",
     minecraft: "我↗的★世界",
     "persona-5": "女↘神★异闻5",
+    "nier-automata": "机↗械★纪元",
   },
   garbled: {
     fluent: "◼è▦",
@@ -213,6 +220,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "ä◼▤è",
     minecraft: "▤◼▦è屯",
     "persona-5": "▦¥◼ç5",
+    "nier-automata": "▦¥◼ç",
   },
   bin: {
     fluent: "0101",
@@ -223,6 +231,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "01010101",
     minecraft: "0101010",
     "persona-5": "01010101",
+    "nier-automata": "01001110",
   },
   meow: {
     fluent: "喵喵",
@@ -233,6 +242,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "喵喵喵喵",
     minecraft: "喵喵喵",
     "persona-5": "喵喵喵喵喵",
+    "nier-automata": "喵喵喵喵",
   },
   emoji: {
     fluent: "💧",
@@ -243,6 +253,7 @@ export const DESIGN_THEME_LABELS = {
     "animal-crossing": "🌿",
     minecraft: "⛏️",
     "persona-5": "🎭",
+    "nier-automata": "🤖",
   },
 }
 
