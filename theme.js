@@ -8,7 +8,11 @@ const DESIGN_THEMES = [
   "minecraft",
   "persona-5",
 ]
-const FORCED_DARK_DESIGN_THEMES = new Set(["terminal", "cyberpunk"])
+const FORCED_DARK_DESIGN_THEMES = new Set([
+  "terminal",
+  "cyberpunk",
+  "persona-5",
+])
 const THEME_BEFORE_FORCED_KEY = "themeBeforeForcedDark"
 
 export function getInitialTheme() {
