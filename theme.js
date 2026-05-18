@@ -5,6 +5,7 @@ const DESIGN_THEMES = [
   "cyberpunk",
   "nord",
   "animal-crossing",
+  "minecraft",
 ]
 const FORCED_DARK_DESIGN_THEMES = new Set(["terminal", "cyberpunk"])
 const THEME_BEFORE_FORCED_KEY = "themeBeforeForcedDark"
