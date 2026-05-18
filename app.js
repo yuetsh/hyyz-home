@@ -188,7 +188,6 @@ export function initApp() {
     titleEl.dataset.text = titleEl.textContent?.trim() || ""
   }
 
-
   const initialTheme = getInitialTheme()
   setTheme(initialTheme)
 
