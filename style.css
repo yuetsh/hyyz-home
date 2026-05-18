@@ -736,6 +736,40 @@ html[data-theme="dark"]:not([data-design-theme="terminal"])
   }
 }
 
+@keyframes nerv-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow: none;
+  }
+  2% {
+    opacity: 0.6;
+    text-shadow: 0 0 8px rgba(217, 78, 0, 0.9);
+  }
+  4% {
+    opacity: 1;
+    text-shadow: 0 0 4px rgba(217, 78, 0, 0.6);
+  }
+  6% {
+    opacity: 0.85;
+  }
+  8% {
+    opacity: 1;
+    text-shadow: none;
+  }
+}
+
+@keyframes nerv-scan {
+  0% {
+    top: 0;
+    opacity: 0.9;
+  }
+  100% {
+    top: calc(100% - 2px);
+    opacity: 0;
+  }
+}
+
 html[data-design-theme="terminal"] body {
   font-family:
     ui-monospace, "JetBrains Mono", "Fira Code", "VT323", Menlo, Consolas,
