@@ -2040,6 +2040,12 @@ html[data-theme="light"][data-design-theme="minecraft"] body::before {
   background-size: 16px 16px;
 }
 
+html[data-theme="light"][data-design-theme="minecraft"]
+  .design-theme-button:hover,
+html[data-theme="light"][data-design-theme="minecraft"] .theme-toggle:hover {
+  background: rgba(218, 218, 218, 0.95);
+}
+
 html[data-theme="light"][data-design-theme="minecraft"] .design-theme-list {
   background: rgba(210, 210, 210, 0.96);
   border: 2px solid #555555;
