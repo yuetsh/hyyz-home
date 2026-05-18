@@ -3270,14 +3270,65 @@ html[data-design-theme="eva"] .beian a:hover {
 @media (prefers-reduced-motion: reduce) {
   html[data-design-theme="eva"] .title {
     animation: none !important;
+    transform: none !important;
   }
   html[data-design-theme="eva"] .card,
+  html[data-design-theme="eva"] .card::before,
   html[data-design-theme="eva"] .design-theme-button,
-  html[data-design-theme="eva"] .theme-toggle {
+  html[data-design-theme="eva"] .theme-toggle,
+  html[data-design-theme="eva"] .design-theme-list [role="option"] {
     transition-duration: 0.01ms !important;
   }
   html[data-design-theme="eva"] .card::after {
     animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html[data-design-theme="eva"] {
+    --page-gradient:
+      linear-gradient(
+        128deg,
+        rgba(91, 47, 154, 0.78) 0%,
+        rgba(91, 47, 154, 0.78) 22%,
+        transparent 22.2%
+      ),
+      radial-gradient(
+        circle at 84% 18%,
+        rgba(141, 214, 43, 0.16),
+        transparent 34%
+      ),
+      var(--eva-bg);
+    --page-texture: repeating-linear-gradient(
+      0deg,
+      transparent 0 10px,
+      rgba(141, 214, 43, 0.06) 10px 11px
+    );
+  }
+
+  html[data-design-theme="eva"] body::after {
+    inset: 10px;
+  }
+
+  html[data-design-theme="eva"] .title {
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+    text-shadow:
+      2px 0 rgba(255, 122, 26, 0.75),
+      -1px 0 rgba(91, 47, 154, 0.8),
+      0 0 20px rgba(141, 214, 43, 0.28);
+  }
+
+  html[data-design-theme="eva"] .design-theme-button {
+    min-width: 104px;
+    max-width: 38vw;
+    padding-left: 12px;
+    padding-right: 28px;
+    letter-spacing: 0.06em;
+  }
+
+  html[data-design-theme="eva"] .card {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
   }
 }
 
