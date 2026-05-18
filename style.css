@@ -1832,11 +1832,21 @@ html[data-theme="dark"][data-design-theme="animal-crossing"] .beian a:hover {
   color: var(--accent);
 }
 
+@keyframes ac-bg-scroll {
+  0% {
+    background-position: 100% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
 html[data-design-theme="animal-crossing"] body::before {
   background-image: url("/textures/ac-tile.webp");
   background-size: auto;
   background-repeat: repeat;
   opacity: 0.6;
+  animation: ac-bg-scroll 80s linear infinite;
 }
 
 html[data-theme="dark"][data-design-theme="animal-crossing"] body::before {
@@ -1844,6 +1854,7 @@ html[data-theme="dark"][data-design-theme="animal-crossing"] body::before {
   background-size: auto;
   background-repeat: repeat;
   opacity: 0.12;
+  animation: ac-bg-scroll 80s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1852,6 +1863,10 @@ html[data-theme="dark"][data-design-theme="animal-crossing"] body::before {
   html[data-design-theme="animal-crossing"] .theme-toggle {
     transition-duration: 0.01ms !important;
     transform: none !important;
+  }
+
+  html[data-design-theme="animal-crossing"] body::before {
+    animation: none !important;
   }
 }
 
