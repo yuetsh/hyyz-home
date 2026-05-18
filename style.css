@@ -1832,6 +1832,20 @@ html[data-theme="dark"][data-design-theme="animal-crossing"] .beian a:hover {
   color: var(--accent);
 }
 
+html[data-design-theme="animal-crossing"] body::before {
+  background-image: url("/textures/ac-tile.webp");
+  background-size: auto;
+  background-repeat: repeat;
+  opacity: 0.6;
+}
+
+html[data-theme="dark"][data-design-theme="animal-crossing"] body::before {
+  background-image: url("/textures/ac-tile.webp");
+  background-size: auto;
+  background-repeat: repeat;
+  opacity: 0.12;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-design-theme="animal-crossing"] .card,
   html[data-design-theme="animal-crossing"] .design-theme-button,
