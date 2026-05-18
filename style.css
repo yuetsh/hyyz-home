@@ -2459,35 +2459,40 @@ html[data-theme="dark"][data-design-theme="persona-5"] .beian a:hover {
 html[data-theme="dark"][data-design-theme="nier-automata"] {
   color-scheme: dark;
 
-  --accent: #c8a96e;
-  --accent-rgb: 200, 169, 110;
-  --accent-2: #ffffff;
-  --accent-3: #e8dcc8;
-  --accent-secondary-rgb: 255, 255, 255;
+  --accent: #b8986a;
+  --accent-rgb: 184, 152, 106;
+  --accent-2: #e8dfc8;
+  --accent-3: #c8baa0;
+  --accent-secondary-rgb: 232, 223, 200;
 
-  --page-gradient: #080806;
+  --page-gradient: #0a0906;
   --page-texture:
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 35%,
+      rgba(0, 0, 0, 0.55) 100%
+    ),
     repeating-linear-gradient(
       0deg,
       transparent 0px 2px,
-      rgba(0, 0, 0, 0.12) 2px 3px
+      rgba(0, 0, 0, 0.1) 2px 3px
     ),
     repeating-linear-gradient(
       90deg,
-      transparent 0px 3px,
-      rgba(200, 169, 110, 0.018) 3px 4px
+      transparent 0px 4px,
+      rgba(184, 152, 106, 0.014) 4px 5px
     );
   --title-gradient: linear-gradient(
     90deg,
-    #c8a96e 0%,
-    #ffffff 50%,
-    #c8a96e 100%
+    #b8986a 0%,
+    #e8dfc8 50%,
+    #b8986a 100%
   );
 
-  --control-bg: rgba(8, 8, 6, 0.92);
-  --control-border: rgba(200, 169, 110, 0.5);
-  --control-inset: rgba(200, 169, 110, 0.06);
-  --control-fg: #e8dcc8;
+  --control-bg: rgba(10, 9, 6, 0.94);
+  --control-border: rgba(184, 152, 106, 0.45);
+  --control-inset: rgba(184, 152, 106, 0.05);
+  --control-fg: #c8baa0;
 }
 
 html[data-theme="dark"][data-design-theme="nier-automata"] .title {
@@ -2551,14 +2556,14 @@ html[data-theme="dark"][data-design-theme="nier-automata"] .card {
     0% calc(100% - 14px),
     0% 14px
   );
-  background: rgba(8, 8, 6, 0.92);
-  border: 1px solid rgba(200, 169, 110, 0.35);
+  background: rgba(10, 9, 6, 0.93);
+  border: 1px solid rgba(184, 152, 106, 0.3);
   border-radius: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow:
-    0 0 12px rgba(200, 169, 110, 0.08),
-    0 8px 24px rgba(0, 0, 0, 0.6);
+    0 0 10px rgba(184, 152, 106, 0.06),
+    0 8px 24px rgba(0, 0, 0, 0.65);
   transition: all 120ms steps(3, end);
   position: relative;
   overflow: hidden;
@@ -2594,28 +2599,28 @@ html[data-theme="dark"][data-design-theme="nier-automata"] .card::after {
   left: 0;
   right: 0;
   height: 2px;
-  background: rgba(200, 169, 110, 0.9);
+  background: rgba(184, 152, 106, 0.85);
   pointer-events: none;
   opacity: 0;
   z-index: 2;
 }
 
 html[data-theme="dark"][data-design-theme="nier-automata"] .card h2 {
-  color: #e8dcc8;
+  color: #c8baa0;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 html[data-theme="dark"][data-design-theme="nier-automata"] .card p {
-  color: rgba(232, 220, 200, 0.65);
+  color: rgba(200, 186, 160, 0.6);
 }
 
 html[data-theme="dark"][data-design-theme="nier-automata"] .card:hover,
 html[data-theme="dark"][data-design-theme="nier-automata"] .card:focus {
-  border-color: rgba(200, 169, 110, 0.85);
+  border-color: rgba(184, 152, 106, 0.75);
   box-shadow:
-    0 0 20px rgba(200, 169, 110, 0.18),
+    0 0 16px rgba(184, 152, 106, 0.14),
     0 12px 32px rgba(0, 0, 0, 0.7);
 }
 
@@ -2636,11 +2641,11 @@ html[data-theme="dark"][data-design-theme="nier-automata"] .card:focus h2 {
 
 html[data-theme="dark"][data-design-theme="nier-automata"] .card:hover p,
 html[data-theme="dark"][data-design-theme="nier-automata"] .card:focus p {
-  color: rgba(232, 220, 200, 0.85);
+  color: rgba(200, 186, 160, 0.85);
 }
 
 html[data-theme="dark"][data-design-theme="nier-automata"] .beian a {
-  color: rgba(232, 220, 200, 0.5);
+  color: rgba(200, 186, 160, 0.45);
 }
 
 html[data-theme="dark"][data-design-theme="nier-automata"] .beian a:hover {
@@ -2667,29 +2672,34 @@ html[data-theme="dark"][data-design-theme="nier-automata"] .beian a:hover {
 html[data-theme="light"][data-design-theme="nier-automata"] {
   color-scheme: light;
 
-  --accent: #8b6914;
-  --accent-rgb: 139, 105, 20;
+  --accent: #7a6035;
+  --accent-rgb: 122, 96, 53;
   --accent-2: #2a1f0e;
-  --accent-3: #4a3520;
+  --accent-3: #4a3820;
   --accent-secondary-rgb: 42, 31, 14;
 
-  --page-gradient: #ede8df;
+  --page-gradient: #ede5d4;
   --page-texture:
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 40%,
+      rgba(42, 31, 14, 0.18) 100%
+    ),
     repeating-linear-gradient(
       90deg,
       transparent 0px 3px,
-      rgba(42, 31, 14, 0.03) 3px 4px
+      rgba(42, 31, 14, 0.025) 3px 4px
     ),
     repeating-linear-gradient(
       0deg,
       transparent 0px 4px,
-      rgba(42, 31, 14, 0.025) 4px 5px
+      rgba(42, 31, 14, 0.02) 4px 5px
     );
   --title-gradient: linear-gradient(
     90deg,
-    #8b6914 0%,
+    #7a6035 0%,
     #2a1f0e 50%,
-    #8b6914 100%
+    #7a6035 100%
   );
 
   --control-bg: rgba(237, 232, 223, 0.95);
