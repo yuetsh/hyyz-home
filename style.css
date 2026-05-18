@@ -2469,18 +2469,29 @@ html[data-theme="dark"][data-design-theme="nier-automata"] {
   --page-texture:
     radial-gradient(
       ellipse at 50% 50%,
-      transparent 35%,
-      rgba(0, 0, 0, 0.55) 100%
+      transparent 30%,
+      rgba(0, 0, 0, 0.68) 100%
+    ),
+    linear-gradient(
+      transparent calc(50% - 0.5px),
+      rgba(184, 152, 106, 0.12) calc(50% - 0.5px) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 0.5px),
+      rgba(184, 152, 106, 0.12) calc(50% - 0.5px) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
     ),
     repeating-linear-gradient(
       0deg,
-      transparent 0px 2px,
-      rgba(0, 0, 0, 0.1) 2px 3px
+      transparent 0px 39px,
+      rgba(184, 152, 106, 0.04) 39px 40px
     ),
     repeating-linear-gradient(
       90deg,
-      transparent 0px 4px,
-      rgba(184, 152, 106, 0.014) 4px 5px
+      transparent 0px 39px,
+      rgba(184, 152, 106, 0.04) 39px 40px
     );
   --title-gradient: linear-gradient(
     90deg,
@@ -2682,18 +2693,29 @@ html[data-theme="light"][data-design-theme="nier-automata"] {
   --page-texture:
     radial-gradient(
       ellipse at 50% 50%,
-      transparent 40%,
-      rgba(42, 31, 14, 0.18) 100%
+      transparent 38%,
+      rgba(42, 31, 14, 0.22) 100%
     ),
-    repeating-linear-gradient(
+    linear-gradient(
+      transparent calc(50% - 0.5px),
+      rgba(122, 96, 53, 0.14) calc(50% - 0.5px) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
       90deg,
-      transparent 0px 3px,
-      rgba(42, 31, 14, 0.025) 3px 4px
+      transparent calc(50% - 0.5px),
+      rgba(122, 96, 53, 0.14) calc(50% - 0.5px) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
     ),
     repeating-linear-gradient(
       0deg,
-      transparent 0px 4px,
-      rgba(42, 31, 14, 0.02) 4px 5px
+      transparent 0px 39px,
+      rgba(42, 31, 14, 0.05) 39px 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px 39px,
+      rgba(42, 31, 14, 0.05) 39px 40px
     );
   --title-gradient: linear-gradient(
     90deg,
