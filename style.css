@@ -2976,6 +2976,53 @@ html[data-design-theme="eva"] {
   --control-fg: #f0b060;
 }
 
+html[data-design-theme="eva"] .title {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: nerv-flicker 8s infinite;
+}
+
+html[data-design-theme="eva"] .design-theme-button,
+html[data-design-theme="eva"] .theme-toggle {
+  border-radius: 0;
+  border-width: 1px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 80ms steps(2, end);
+}
+
+html[data-design-theme="eva"] .design-theme-button:hover,
+html[data-design-theme="eva"] .theme-toggle:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #050505;
+}
+
+html[data-design-theme="eva"] .design-theme-list {
+  border-radius: 0;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+}
+
+html[data-design-theme="eva"] .design-theme-list [role="option"] {
+  border-radius: 0;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: all 60ms steps(2, end);
+}
+
+html[data-design-theme="eva"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-design-theme="eva"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--accent);
+  color: #050505;
+}
+
 html[data-theme][data-design-theme] .theme-toggle:disabled,
 html[data-theme][data-design-theme] .theme-toggle[aria-disabled="true"] {
   cursor: not-allowed;
