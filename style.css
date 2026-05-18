@@ -3135,17 +3135,32 @@ html[data-design-theme="eva"]
 }
 
 html[data-design-theme="eva"] .card {
-  background: rgba(5, 5, 5, 0.95);
-  border: 1px solid rgba(217, 78, 0, 0.3);
+  background:
+    linear-gradient(135deg, rgba(91, 47, 154, 0.28), transparent 58%),
+    rgba(16, 9, 28, 0.92);
+  border: 1px solid rgba(141, 214, 43, 0.46);
   border-radius: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow:
-    0 0 10px rgba(217, 78, 0, 0.08),
-    0 8px 24px rgba(0, 0, 0, 0.7);
-  transition: all 120ms steps(3, end);
-  position: relative;
+    inset 5px 0 0 rgba(255, 122, 26, 0.86),
+    0 0 18px rgba(141, 214, 43, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.58);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
   overflow: hidden;
+  position: relative;
+  transition:
+    border-color 120ms steps(3, end),
+    box-shadow 120ms steps(3, end),
+    color 120ms steps(3, end),
+    transform 120ms steps(3, end);
+}
+
+html[data-design-theme="eva"] .card.pin {
+  background:
+    linear-gradient(135deg, rgba(255, 122, 26, 0.18), transparent 58%),
+    rgba(16, 9, 28, 0.95);
+  border-color: rgba(255, 122, 26, 0.5);
 }
 
 html[data-design-theme="eva"] .card::before {
@@ -3153,19 +3168,24 @@ html[data-design-theme="eva"] .card::before {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(var(--accent), var(--accent)) top left / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top left / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top right / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top right / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 12px 1px
+    linear-gradient(var(--eva-green), var(--eva-green)) top left / 22px 2px
       no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 1px 12px
+    linear-gradient(var(--eva-green), var(--eva-green)) top left / 2px 22px
       no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 12px 1px
+    linear-gradient(var(--eva-green), var(--eva-green)) top right / 22px 2px
       no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 1px 12px
+    linear-gradient(var(--eva-green), var(--eva-green)) top right / 2px 22px
+      no-repeat,
+    linear-gradient(var(--eva-orange), var(--eva-orange)) bottom left / 22px
+      2px no-repeat,
+    linear-gradient(var(--eva-orange), var(--eva-orange)) bottom left / 2px
+      22px no-repeat,
+    linear-gradient(var(--eva-green), var(--eva-green)) bottom right / 22px
+      2px no-repeat,
+    linear-gradient(var(--eva-green), var(--eva-green)) bottom right / 2px
+      22px
       no-repeat;
-  opacity: 0;
+  opacity: 0.42;
   pointer-events: none;
   z-index: 1;
   transition: opacity 120ms steps(3, end);
@@ -3178,29 +3198,44 @@ html[data-design-theme="eva"] .card::after {
   left: 0;
   right: 0;
   height: 2px;
-  background: rgba(217, 78, 0, 0.9);
-  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(141, 214, 43, 0.95),
+    rgba(255, 122, 26, 0.9),
+    transparent
+  );
   opacity: 0;
+  pointer-events: none;
   z-index: 2;
 }
 
 html[data-design-theme="eva"] .card h2 {
-  color: #f0b060;
-  font-weight: 700;
+  color: var(--eva-text);
+  font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 html[data-design-theme="eva"] .card p {
-  color: rgba(240, 176, 96, 0.6);
+  color: var(--eva-muted);
+}
+
+html[data-design-theme="eva"] .card .title-icon img {
+  filter:
+    drop-shadow(0 0 6px rgba(141, 214, 43, 0.16))
+    saturate(1.08);
 }
 
 html[data-design-theme="eva"] .card:hover,
 html[data-design-theme="eva"] .card:focus {
-  border-color: rgba(217, 78, 0, 0.8);
+  border-color: rgba(141, 214, 43, 0.85);
   box-shadow:
-    0 0 20px rgba(217, 78, 0, 0.18),
-    0 12px 32px rgba(0, 0, 0, 0.75);
+    inset 5px 0 0 var(--eva-orange),
+    0 0 24px rgba(141, 214, 43, 0.2),
+    0 12px 34px rgba(0, 0, 0, 0.68);
+  color: var(--eva-green);
+  transform: translateY(-2px);
 }
 
 html[data-design-theme="eva"] .card:hover::before,
@@ -3210,25 +3245,26 @@ html[data-design-theme="eva"] .card:focus::before {
 
 html[data-design-theme="eva"] .card:hover::after,
 html[data-design-theme="eva"] .card:focus::after {
-  animation: nerv-scan 0.25s steps(15, end) forwards;
+  animation: eva-unit01-scan 280ms steps(16, end) forwards;
 }
 
 html[data-design-theme="eva"] .card:hover h2,
 html[data-design-theme="eva"] .card:focus h2 {
-  color: var(--accent-2);
+  color: var(--eva-green);
+  text-shadow: 2px 0 rgba(255, 122, 26, 0.68);
 }
 
 html[data-design-theme="eva"] .card:hover p,
 html[data-design-theme="eva"] .card:focus p {
-  color: rgba(240, 176, 96, 0.85);
+  color: rgba(244, 239, 255, 0.86);
 }
 
 html[data-design-theme="eva"] .beian a {
-  color: rgba(240, 176, 96, 0.45);
+  color: rgba(244, 239, 255, 0.5);
 }
 
 html[data-design-theme="eva"] .beian a:hover {
-  color: var(--accent);
+  color: var(--eva-green);
 }
 
 @media (prefers-reduced-motion: reduce) {
