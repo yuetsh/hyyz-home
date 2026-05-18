@@ -7,6 +7,7 @@ const DESIGN_THEMES = [
   "animal-crossing",
   "minecraft",
   "persona-5",
+  "nier-automata",
 ]
 const FORCED_DARK_DESIGN_THEMES = new Set([
   "terminal",
