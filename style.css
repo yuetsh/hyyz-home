@@ -2918,3 +2918,841 @@ html[data-theme][data-design-theme] .theme-toggle[aria-disabled="true"]:active {
   transform: none;
   box-shadow: none;
 }
+
+/* ─── 物語 / Monogatari — dark (official site: white + coral pink) ─── */
+
+html[data-theme="dark"][data-design-theme="monogatari"] {
+  color-scheme: dark;
+
+  --mono-pink: #e05060;
+  --mono-pink-rgb: 224, 80, 96;
+
+  --accent: #e05060;
+  --accent-rgb: 224, 80, 96;
+  --accent-2: #c83848;
+  --accent-3: #f06878;
+  --accent-secondary-rgb: 200, 56, 72;
+
+  --page-gradient: #080808;
+  --page-texture: repeating-linear-gradient(
+    -65deg,
+    transparent 0px 28px,
+    rgba(224, 80, 96, 0.045) 28px 29px
+  );
+  --title-gradient: linear-gradient(90deg, #e05060 0%, #f06878 100%);
+
+  --control-bg: rgba(18, 18, 18, 0.96);
+  --control-border: rgba(224, 80, 96, 0.5);
+  --control-inset: transparent;
+  --control-fg: #f0f0f0;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] .title {
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] .design-theme-button,
+html[data-theme="dark"][data-design-theme="monogatari"] .theme-toggle {
+  border-radius: 0;
+  border-width: 1px;
+  border-color: rgba(224, 80, 96, 0.5);
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .design-theme-button:hover,
+html[data-theme="dark"][data-design-theme="monogatari"] .theme-toggle:hover {
+  background: var(--mono-pink);
+  color: #ffffff;
+  border-color: var(--mono-pink);
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] .design-theme-list {
+  border-radius: 0;
+  border: 1px solid rgba(224, 80, 96, 0.4);
+  background: #0c0c0c;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--mono-pink);
+  color: #ffffff;
+}
+
+/* Cards — dark bg, thin border, coral pink left accent strip */
+html[data-theme="dark"][data-design-theme="monogatari"] .card {
+  background: #141414;
+  border-radius: 0;
+  border: 1px solid #242424;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] .card::before {
+  display: block;
+  inset: 0 auto 0 0;
+  width: 3px;
+  height: auto;
+  border-radius: 0;
+  padding: 0;
+  background: var(--mono-pink);
+  -webkit-mask: none;
+  mask: none;
+  opacity: 1;
+}
+
+/* 战场原日记 — 紫 */
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1)::before {
+  background: #7c3aed;
+}
+/* 八九寺真宵 — 琥珀 */
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2)::before {
+  background: #d97706;
+}
+/* 神原骏河 — 红 */
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3)::before {
+  background: #dc2626;
+}
+/* 千石抚子 — 绿 */
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4)::before {
+  background: #16a34a;
+}
+/* 羽川翼 — 灰蓝 */
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5)::before {
+  background: #475569;
+}
+/* 忍野忍 — 橙 */
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6)::before {
+  background: #ea580c;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] .card h2 {
+  color: #f0f0f0;
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-weight: 400;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] .card p {
+  color: rgba(240, 240, 240, 0.55);
+}
+
+/* Hover tints per character */
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1):hover,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1):focus {
+  background: #130b28;
+  border-color: rgba(124, 58, 237, 0.3);
+}
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1):hover
+  h2,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1):focus
+  h2 {
+  color: #a78bfa;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2):hover,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2):focus {
+  background: #1a1200;
+  border-color: rgba(217, 119, 6, 0.3);
+}
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2):hover
+  h2,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2):focus
+  h2 {
+  color: #fbbf24;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3):hover,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3):focus {
+  background: #1e0808;
+  border-color: rgba(220, 38, 38, 0.3);
+}
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3):hover
+  h2,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3):focus
+  h2 {
+  color: #f87171;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4):hover,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4):focus {
+  background: #081a0e;
+  border-color: rgba(22, 163, 74, 0.3);
+}
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4):hover
+  h2,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4):focus
+  h2 {
+  color: #4ade80;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5):hover,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5):focus {
+  background: #0e1218;
+  border-color: rgba(71, 85, 105, 0.3);
+}
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5):hover
+  h2,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5):focus
+  h2 {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6):hover,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6):focus {
+  background: #1e0d04;
+  border-color: rgba(234, 88, 12, 0.3);
+}
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6):hover
+  h2,
+html[data-theme="dark"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6):focus
+  h2 {
+  color: #fb923c;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] .card:hover p,
+html[data-theme="dark"][data-design-theme="monogatari"] .card:focus p {
+  color: rgba(240, 240, 240, 0.7);
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] .beian a {
+  color: rgba(240, 240, 240, 0.3);
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] .beian a:hover {
+  color: var(--mono-pink);
+}
+
+/* 书脊竖条 — 6 角色色叠排，致敬轻小说封面 */
+html[data-design-theme="monogatari"] body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: linear-gradient(
+    180deg,
+    #7c3aed 0% 16.6%,
+    #d97706 16.6% 33.3%,
+    #dc2626 33.3% 50%,
+    #16a34a 50% 66.6%,
+    #475569 66.6% 83.3%,
+    #ea580c 83.3% 100%
+  );
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"][data-design-theme="monogatari"] .card,
+  html[data-theme="dark"][data-design-theme="monogatari"] .design-theme-button,
+  html[data-theme="dark"][data-design-theme="monogatari"] .theme-toggle {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── 物語 / Monogatari — light ─── */
+
+html[data-theme="light"][data-design-theme="monogatari"] {
+  --mono-pink: #e05060;
+  --mono-pink-rgb: 224, 80, 96;
+
+  --accent: #e05060;
+  --accent-rgb: 224, 80, 96;
+  --accent-2: #c83848;
+  --accent-3: #f06878;
+  --accent-secondary-rgb: 200, 56, 72;
+
+  --page-gradient: #ffffff;
+  --page-texture: repeating-linear-gradient(
+    -65deg,
+    transparent 0px 28px,
+    rgba(224, 80, 96, 0.055) 28px 29px
+  );
+  --title-gradient: linear-gradient(90deg, #e05060 0%, #f06878 100%);
+
+  --control-bg: rgba(255, 255, 255, 0.96);
+  --control-border: rgba(224, 80, 96, 0.4);
+  --control-inset: transparent;
+  --control-fg: #1a1a1a;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .title {
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .design-theme-button,
+html[data-theme="light"][data-design-theme="monogatari"] .theme-toggle {
+  border-radius: 0;
+  border-width: 1px;
+  border-color: rgba(224, 80, 96, 0.4);
+}
+
+html[data-theme="light"][data-design-theme="monogatari"]
+  .design-theme-button:hover,
+html[data-theme="light"][data-design-theme="monogatari"] .theme-toggle:hover {
+  background: var(--mono-pink);
+  color: #ffffff;
+  border-color: var(--mono-pink);
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .design-theme-list {
+  border-radius: 0;
+  border: 1px solid rgba(224, 80, 96, 0.3);
+  background: #ffffff;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--mono-pink);
+  color: #ffffff;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .card {
+  background: #ffffff;
+  border-radius: 0;
+  border: 1px solid #ebebeb;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .card::before {
+  display: block;
+  inset: 0 auto 0 0;
+  width: 3px;
+  height: auto;
+  border-radius: 0;
+  padding: 0;
+  background: var(--mono-pink);
+  -webkit-mask: none;
+  mask: none;
+  opacity: 1;
+}
+
+/* 战场原日记 — 紫 */
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1)::before {
+  background: #7c3aed;
+}
+/* 八九寺真宵 — 琥珀 */
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2)::before {
+  background: #d97706;
+}
+/* 神原骏河 — 红 */
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3)::before {
+  background: #dc2626;
+}
+/* 千石抚子 — 绿 */
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4)::before {
+  background: #16a34a;
+}
+/* 羽川翼 — 灰蓝 */
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5)::before {
+  background: #475569;
+}
+/* 忍野忍 — 橙 */
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6)::before {
+  background: #ea580c;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .card h2 {
+  color: #1a1a1a;
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-weight: 400;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .card p {
+  color: rgba(26, 26, 26, 0.5);
+}
+
+/* Hover tints per character */
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1):hover,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1):focus {
+  background: #f5f3ff;
+  border-color: rgba(124, 58, 237, 0.2);
+}
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1):hover
+  h2,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 1):focus
+  h2 {
+  color: #7c3aed;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2):hover,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2):focus {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.2);
+}
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2):hover
+  h2,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 2):focus
+  h2 {
+  color: #d97706;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3):hover,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3):focus {
+  background: #fff5f5;
+  border-color: rgba(220, 38, 38, 0.2);
+}
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3):hover
+  h2,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 3):focus
+  h2 {
+  color: #dc2626;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4):hover,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4):focus {
+  background: #f0fdf4;
+  border-color: rgba(22, 163, 74, 0.2);
+}
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4):hover
+  h2,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 4):focus
+  h2 {
+  color: #16a34a;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5):hover,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5):focus {
+  background: #f8fafc;
+  border-color: rgba(71, 85, 105, 0.2);
+}
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5):hover
+  h2,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 5):focus
+  h2 {
+  color: #475569;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6):hover,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6):focus {
+  background: #fff7ed;
+  border-color: rgba(234, 88, 12, 0.2);
+}
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6):hover
+  h2,
+html[data-theme="light"][data-design-theme="monogatari"]
+  .card:nth-child(6n + 6):focus
+  h2 {
+  color: #ea580c;
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .card:hover p,
+html[data-theme="light"][data-design-theme="monogatari"] .card:focus p {
+  color: rgba(26, 26, 26, 0.7);
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .beian a {
+  color: rgba(26, 26, 26, 0.35);
+}
+
+html[data-theme="light"][data-design-theme="monogatari"] .beian a:hover {
+  color: var(--mono-pink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"][data-design-theme="monogatari"] .card,
+  html[data-theme="light"][data-design-theme="monogatari"] .design-theme-button,
+  html[data-theme="light"][data-design-theme="monogatari"] .theme-toggle {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Fallout — dark (Pip-Boy terminal) ─── */
+
+html[data-theme="dark"][data-design-theme="fallout"] {
+  color-scheme: dark;
+
+  --fo-green: #39ff14;
+  --fo-green-dim: #1c8a08;
+
+  --accent: #39ff14;
+  --accent-rgb: 57, 255, 20;
+  --accent-2: #2acc10;
+  --accent-3: #1a8a09;
+  --accent-secondary-rgb: 57, 255, 20;
+
+  --page-gradient: #060d00;
+  --page-texture:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(57, 255, 20, 0.06) 0%,
+      transparent 65%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px 2px,
+      rgba(0, 0, 0, 0.22) 2px 3px
+    );
+  --title-gradient: linear-gradient(90deg, #39ff14 0%, #7fff60 100%);
+
+  --control-bg: rgba(6, 13, 0, 0.96);
+  --control-border: rgba(57, 255, 20, 0.45);
+  --control-inset: transparent;
+  --control-fg: #39ff14;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] body {
+  font-family: ui-monospace, "Courier New", Courier, monospace;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .title {
+  font-family: ui-monospace, "Courier New", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 0 8px rgba(57, 255, 20, 0.7),
+    0 0 24px rgba(57, 255, 20, 0.3);
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .design-theme-button,
+html[data-theme="dark"][data-design-theme="fallout"] .theme-toggle {
+  border-radius: 0;
+  border-width: 1px;
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .design-theme-button:hover,
+html[data-theme="dark"][data-design-theme="fallout"] .theme-toggle:hover {
+  background: rgba(57, 255, 20, 0.12);
+  color: #39ff14;
+  border-color: #39ff14;
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.35);
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .design-theme-list {
+  border-radius: 0;
+  border: 1px solid rgba(57, 255, 20, 0.35);
+  background: #060d00;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme="dark"][data-design-theme="fallout"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: rgba(57, 255, 20, 0.15);
+  color: #39ff14;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card {
+  background: #0b1400;
+  border-radius: 0;
+  border: 1px solid rgba(57, 255, 20, 0.2);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card::before {
+  display: block;
+  inset: 0 auto 0 0;
+  width: 2px;
+  height: auto;
+  border-radius: 0;
+  padding: 0;
+  background: var(--fo-green);
+  -webkit-mask: none;
+  mask: none;
+  opacity: 0.65;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card h2 {
+  color: #39ff14;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 6px rgba(57, 255, 20, 0.5);
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card p {
+  color: rgba(57, 255, 20, 0.55);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 0.88em;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card:hover,
+html[data-theme="dark"][data-design-theme="fallout"] .card:focus {
+  background: #101f00;
+  border-color: rgba(57, 255, 20, 0.45);
+  box-shadow: 0 0 16px rgba(57, 255, 20, 0.12);
+  transform: none;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card:hover::before,
+html[data-theme="dark"][data-design-theme="fallout"] .card:focus::before {
+  opacity: 1;
+  box-shadow: 2px 0 8px rgba(57, 255, 20, 0.6);
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card:hover h2,
+html[data-theme="dark"][data-design-theme="fallout"] .card:focus h2 {
+  text-shadow:
+    0 0 10px rgba(57, 255, 20, 0.9),
+    0 0 24px rgba(57, 255, 20, 0.4);
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card:hover p,
+html[data-theme="dark"][data-design-theme="fallout"] .card:focus p {
+  color: rgba(57, 255, 20, 0.85);
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .beian a {
+  color: rgba(57, 255, 20, 0.3);
+  font-family: ui-monospace, monospace;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .beian a:hover {
+  color: #39ff14;
+}
+
+/* CRT scanline overlay */
+html[data-theme="dark"][data-design-theme="fallout"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(57, 255, 20, 0.025) 3px,
+    rgba(57, 255, 20, 0.025) 4px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"][data-design-theme="fallout"] .card,
+  html[data-theme="dark"][data-design-theme="fallout"] .design-theme-button,
+  html[data-theme="dark"][data-design-theme="fallout"] .theme-toggle {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Fallout — light (Vault-Tec 1950s) ─── */
+
+html[data-theme="light"][data-design-theme="fallout"] {
+  --fo-navy: #1a2c5b;
+  --fo-yellow: #f5c518;
+  --fo-cream: #ede0c4;
+
+  --accent: #f5c518;
+  --accent-rgb: 245, 197, 24;
+  --accent-2: #d4a80a;
+  --accent-3: #1a2c5b;
+  --accent-secondary-rgb: 26, 44, 91;
+
+  --page-gradient: #ede0c4;
+  --page-texture:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px 48px,
+      rgba(26, 44, 91, 0.04) 48px 49px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px 48px,
+      rgba(26, 44, 91, 0.04) 48px 49px
+    );
+  --title-gradient: linear-gradient(90deg, #1a2c5b 0%, #2a4c9b 100%);
+
+  --control-bg: rgba(237, 224, 196, 0.96);
+  --control-border: rgba(26, 44, 91, 0.45);
+  --control-inset: transparent;
+  --control-fg: #1a2c5b;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] body {
+  font-family: ui-monospace, "Courier New", Courier, monospace;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .title {
+  font-family: ui-monospace, "Courier New", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .design-theme-button,
+html[data-theme="light"][data-design-theme="fallout"] .theme-toggle {
+  border-radius: 0;
+  border-width: 1px;
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+html[data-theme="light"][data-design-theme="fallout"]
+  .design-theme-button:hover,
+html[data-theme="light"][data-design-theme="fallout"] .theme-toggle:hover {
+  background: var(--fo-navy);
+  color: var(--fo-yellow);
+  border-color: var(--fo-navy);
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .design-theme-list {
+  border-radius: 0;
+  border: 1px solid rgba(26, 44, 91, 0.4);
+  background: #ede0c4;
+}
+
+html[data-theme="light"][data-design-theme="fallout"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme="light"][data-design-theme="fallout"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--fo-navy);
+  color: var(--fo-yellow);
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card {
+  background: #f5ead4;
+  border-radius: 0;
+  border: 1px solid rgba(26, 44, 91, 0.2);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card::before {
+  display: block;
+  inset: 0 auto 0 0;
+  width: 4px;
+  height: auto;
+  border-radius: 0;
+  padding: 0;
+  background: var(--fo-yellow);
+  -webkit-mask: none;
+  mask: none;
+  opacity: 1;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card h2 {
+  color: #1a2c5b;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card p {
+  color: rgba(26, 44, 91, 0.55);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 0.88em;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card:hover,
+html[data-theme="light"][data-design-theme="fallout"] .card:focus {
+  background: #fdf3d8;
+  border-color: rgba(26, 44, 91, 0.4);
+  transform: none;
+  box-shadow: none;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card:hover h2,
+html[data-theme="light"][data-design-theme="fallout"] .card:focus h2 {
+  color: var(--fo-navy);
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card:hover p,
+html[data-theme="light"][data-design-theme="fallout"] .card:focus p {
+  color: rgba(26, 44, 91, 0.8);
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .beian a {
+  color: rgba(26, 44, 91, 0.35);
+  font-family: ui-monospace, monospace;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .beian a:hover {
+  color: var(--fo-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"][data-design-theme="fallout"] .card,
+  html[data-theme="light"][data-design-theme="fallout"] .design-theme-button,
+  html[data-theme="light"][data-design-theme="fallout"] .theme-toggle {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -8,6 +8,8 @@ const DESIGN_THEMES = [
   "minecraft",
   "persona-5",
   "nier-automata",
+  "monogatari",
+  "fallout",
 ]
 const FORCED_DARK_DESIGN_THEMES = new Set([
   "terminal",
