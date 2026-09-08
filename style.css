@@ -283,6 +283,71 @@ a {
     0 6px 12px rgba(0, 0, 0, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   z-index: 1001;
+
+  /* 主题多了以后菜单会顶到屏幕外，限高后内部滚动 */
+  max-height: min(calc(100vh - 96px), 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--accent-rgb), 0.5) transparent;
+}
+
+.design-theme-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.design-theme-list::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.45);
+  border-radius: 4px;
+}
+
+.design-theme-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 主题数量多，排成两列并靠右展开，避免又长又溢出屏幕 */
+/* [hidden] 的 UA 样式是 display:none，权重低于下面的 ID 选择器，
+   不显式关掉的话菜单永远收不回去 */
+#designThemeList[hidden] {
+  display: none;
+}
+
+#designThemeList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  left: auto;
+  right: 0;
+  transform: none;
+  min-width: 300px;
+}
+
+/* 宽屏排三列：两列时较长的日文标签会换行，直接顶到高度上限 */
+@media (min-width: 761px) {
+  #designThemeList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-width: 440px;
+  }
+}
+
+/* 761px 以下：主题按钮不在最右侧，右对齐的菜单一旦变宽就会从屏幕左边溢出。
+   改成贴着视口左右边的一张面板，列数按可用宽度自动定，18 项永远不用滚。 */
+@media (max-width: 760px) {
+  #designThemeList {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    min-width: 0;
+    transform: none;
+    max-height: calc(100vh - 80px);
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  #designThemeList [role="option"] {
+    padding: 9px 6px;
+  }
 }
 
 html[data-theme="dark"]:not([data-design-theme="terminal"]) .design-theme-list {
@@ -443,7 +508,8 @@ html[data-theme="dark"]:not([data-design-theme="terminal"])
 
 .grid {
   display: flex;
-  align-items: center;
+  /* 同一行的卡片等高：文案长度差得多时（摩斯电码那种）居中对齐会错落 */
+  align-items: stretch;
   justify-content: center;
   flex-wrap: wrap;
   max-width: 800px;
@@ -609,6 +675,37 @@ html[data-theme="dark"]:not([data-design-theme="terminal"])
   color: var(--accent);
 }
 
+/* 主题图案层：SVG 当遮罩，颜色交给主题变量，所以同一张贴图深浅色都能用。
+   只有设了 --pattern 的主题才会出现；--pattern-speed 缺省 0s，没设花纹的主题不产生动画开销。 */
+#app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--pattern-color, transparent);
+  -webkit-mask-image: var(--pattern, none);
+  mask-image: var(--pattern, none);
+  -webkit-mask-size: var(--pattern-size, auto);
+  mask-size: var(--pattern-size, auto);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  animation: pattern-drift var(--pattern-speed, 0s) linear infinite;
+}
+
+@keyframes pattern-drift {
+  to {
+    -webkit-mask-position: var(--pattern-drift-to);
+    mask-position: var(--pattern-drift-to);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app::before {
+    animation: none !important;
+  }
+}
+
 @keyframes terminal-cursor-blink {
   0%,
   49% {
@@ -688,51 +785,6 @@ html[data-theme="dark"]:not([data-design-theme="terminal"])
   }
   50% {
     opacity: 1;
-  }
-}
-
-@keyframes nier-glitch {
-  0%,
-  86%,
-  100% {
-    transform: none;
-    clip-path: inset(0 0 0 0);
-    text-shadow: none;
-  }
-  87% {
-    transform: translateX(3px);
-    clip-path: inset(15% 0 70% 0);
-    text-shadow:
-      -2px 0 rgba(255, 0, 60, 0.8),
-      2px 0 rgba(0, 180, 255, 0.8);
-  }
-  89% {
-    transform: translateX(-2px);
-    clip-path: inset(60% 0 10% 0);
-    text-shadow:
-      2px 0 rgba(255, 0, 60, 0.6),
-      -1px 0 rgba(0, 180, 255, 0.6);
-  }
-  91% {
-    transform: translateX(1px);
-    clip-path: inset(35% 0 45% 0);
-    text-shadow: -1px 0 rgba(255, 0, 60, 0.4);
-  }
-  93% {
-    transform: none;
-    clip-path: inset(0 0 0 0);
-    text-shadow: none;
-  }
-}
-
-@keyframes nier-scan {
-  0% {
-    top: 0;
-    opacity: 0.9;
-  }
-  100% {
-    top: calc(100% - 2px);
-    opacity: 0;
   }
 }
 
@@ -843,7 +895,7 @@ html[data-design-theme="terminal"] .card h2 {
 }
 
 html[data-design-theme="terminal"] .card p {
-  color: #6272a4;
+  color: #9aa8d8;
   text-shadow: none;
 }
 
@@ -869,7 +921,7 @@ html[data-design-theme="terminal"] .card:focus p {
 }
 
 html[data-design-theme="terminal"] .beian a {
-  color: #6272a4;
+  color: #9aa8d8;
   text-shadow: none;
 }
 
@@ -1229,6 +1281,268 @@ html[data-theme="dark"]:not([data-design-theme="terminal"]) .beian a:hover {
   color: var(--accent);
 }
 
+/* ═══ Fluent 2 拟真强化：Segoe UI、Win11 圆角体系、Mica 背景、导航指示条 ═══ */
+
+html[data-design-theme="fluent"] body {
+  font-family:
+    "Segoe UI Variable Text",
+    "Segoe UI",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Microsoft YaHei UI",
+    "PingFang SC",
+    "Noto Sans SC",
+    sans-serif;
+}
+
+html[data-design-theme="fluent"] .title {
+  font-family:
+    "Segoe UI Variable Display",
+    "Segoe UI",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Microsoft YaHei UI",
+    "PingFang SC",
+    "Noto Sans SC",
+    sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Win11 圆角体系：控件 4px、面板 8px */
+html[data-design-theme="fluent"] .design-theme-button,
+html[data-design-theme="fluent"] .theme-toggle {
+  border-radius: 4px;
+}
+
+html[data-design-theme="fluent"] .design-theme-list {
+  border-radius: 8px;
+  padding: 4px;
+}
+
+html[data-design-theme="fluent"] .design-theme-list [role="option"] {
+  border-radius: 4px;
+  text-align: left;
+  padding-left: 24px;
+  position: relative;
+}
+
+/* Win11 侧边选中指示条 */
+html[data-design-theme="fluent"] .design-theme-list [role="option"]::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: translateY(-50%);
+  transition: height 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[data-design-theme="fluent"]
+  .design-theme-list
+  [role="option"][aria-selected="true"]::before {
+  height: 16px;
+}
+
+html[data-design-theme="fluent"] .card,
+html[data-design-theme="fluent"] .card::before {
+  border-radius: 8px;
+}
+
+/* Mica：桌面壁纸透色层 */
+html[data-design-theme="fluent"] body::after {
+  content: "";
+  position: fixed;
+  inset: -25vh -25vw;
+  background:
+    radial-gradient(
+      circle at 18% 22%,
+      rgba(0, 120, 212, 0.2) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(106, 90, 205, 0.16) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 62% 86%,
+      rgba(0, 183, 195, 0.14) 0%,
+      transparent 46%
+    );
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="dark"][data-design-theme="fluent"] body::after {
+  opacity: 0.45;
+}
+
+/* ═══ Terminal 拟真强化：终端窗口栏、提示符、块状光标 ═══ */
+
+html[data-design-theme="terminal"] .card {
+  border-radius: 6px;
+  padding-top: calc(1.5rem + 26px);
+  overflow: hidden;
+}
+
+/* 窗口标题栏 */
+html[data-design-theme="terminal"] .card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 26px;
+  padding: 0;
+  border-radius: 0;
+  background: #21222c;
+  border-bottom: 1px solid #44475a;
+  -webkit-mask: none;
+  mask: none;
+  opacity: 1;
+  transition: none;
+}
+
+/* 红黄绿三个窗口按钮 */
+html[data-design-theme="terminal"] .card::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5555;
+  box-shadow:
+    14px 0 0 #f1fa8c,
+    28px 0 0 #50fa7b;
+  pointer-events: none;
+}
+
+html[data-design-theme="terminal"] .card h2::before {
+  content: "$ ";
+  color: #50fa7b;
+}
+
+html[data-design-theme="terminal"] .card:hover h2::after,
+html[data-design-theme="terminal"] .card:focus h2::after {
+  content: "\2588";
+  margin-left: 4px;
+  color: #50fa7b;
+  animation: terminal-cursor-blink 1s step-end infinite;
+}
+
+html[data-design-theme="terminal"] .card p:not(.single)::before {
+  content: "# ";
+  color: #6272a4;
+}
+
+html[data-design-theme="terminal"] .card .single {
+  color: #8be9fd;
+  font-size: 0.8125rem;
+}
+
+html[data-design-theme="terminal"] .card .single::before {
+  content: "\21B3 ";
+  color: #6272a4;
+}
+
+/* 终端窗口不会浮起 */
+html[data-design-theme="terminal"] .card:hover,
+html[data-design-theme="terminal"] .card:focus {
+  transform: none;
+}
+
+/* ═══ Cyberpunk 2077 拟真强化：窄体大写、故障文本、黄黑警示条 ═══ */
+
+@keyframes cyber-h2-glitch {
+  0%,
+  100% {
+    text-shadow: none;
+    transform: none;
+  }
+  20% {
+    text-shadow:
+      -2px 0 var(--cyber-accent-2),
+      2px 0 var(--cyber-accent-3);
+    transform: translateX(1px);
+  }
+  40% {
+    text-shadow:
+      2px 0 var(--cyber-accent-2),
+      -2px 0 var(--cyber-accent-3);
+    transform: translateX(-1px);
+  }
+  60% {
+    text-shadow:
+      -1px 0 var(--cyber-accent-2),
+      1px 0 var(--cyber-accent-3);
+    transform: none;
+  }
+}
+
+html[data-design-theme="cyberpunk"] .card h2 {
+  font-weight: 800;
+  font-stretch: 87.5%;
+  letter-spacing: 0.05em;
+}
+
+html[data-design-theme="cyberpunk"] .card:hover h2,
+html[data-design-theme="cyberpunk"] .card:focus h2 {
+  animation: cyber-h2-glitch 0.36s steps(2, end) 1;
+}
+
+/* 这条在文件前面被通用深色规则压掉了，按钮会丢掉霓虹描边 */
+html[data-theme][data-design-theme="cyberpunk"] .design-theme-button,
+html[data-theme][data-design-theme="cyberpunk"] .theme-toggle {
+  background: rgba(6, 6, 8, 0.94);
+  box-shadow: var(--box-shadow-neon-sm);
+}
+
+html[data-design-theme="cyberpunk"] .card p:not(.single)::before {
+  content: "// ";
+  color: var(--cyber-accent-3);
+}
+
+html[data-design-theme="cyberpunk"] .card .single {
+  color: var(--cyber-accent-3);
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+/* 置顶卡片：黄黑危险条纹 */
+html[data-design-theme="cyberpunk"] .card.pin {
+  padding-left: calc(1.5rem + 12px);
+}
+
+html[data-design-theme="cyberpunk"] .card.pin::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cyber-accent) 0 8px,
+    var(--cyber-bg) 8px 16px
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design-theme="cyberpunk"] .card:hover h2,
+  html[data-design-theme="cyberpunk"] .card:focus h2,
+  html[data-design-theme="terminal"] .card:hover h2::after,
+  html[data-design-theme="terminal"] .card:focus h2::after {
+    animation: none !important;
+  }
+}
+
 /* Material You (Material Design 3) */
 html[data-design-theme="material-you"] {
   color-scheme: light;
@@ -1522,6 +1836,115 @@ html[data-design-theme="material-you"] .beian a:hover {
   }
 }
 
+/* ═══ Material You 拟真强化：Roboto、状态层、M3 高度体系 ═══ */
+
+html[data-design-theme="material-you"] body,
+html[data-design-theme="material-you"] .theme-toggle {
+  font-family:
+    Roboto,
+    "Roboto Flex",
+    "Google Sans",
+    -apple-system,
+    "Segoe UI",
+    "Noto Sans SC",
+    "PingFang SC",
+    sans-serif;
+}
+
+/* M3 Display：Roboto Regular，不压字距 */
+html[data-design-theme="material-you"] .title {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* M3 菜单项：胶囊形 + secondary-container 选中态 */
+html[data-design-theme="material-you"] .design-theme-list {
+  padding: 8px;
+}
+
+html[data-design-theme="material-you"] .design-theme-list [role="option"] {
+  border-radius: 9999px;
+  padding: 10px 16px;
+  text-align: left;
+  font-weight: 500;
+}
+
+html[data-design-theme="material-you"]
+  .design-theme-list
+  [role="option"]:hover {
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+html[data-design-theme="material-you"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent);
+}
+
+html[data-theme="dark"][data-design-theme="material-you"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: rgba(var(--accent-rgb), 0.24);
+}
+
+/* M3 卡片：色调表面 + 低高度阴影，靠状态层而非投影表达交互 */
+html[data-design-theme="material-you"] .card {
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 1px 3px 1px rgba(0, 0, 0, 0.15);
+}
+
+html[data-design-theme="material-you"] .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--md-ease);
+}
+
+html[data-design-theme="material-you"] .card:hover::after,
+html[data-design-theme="material-you"] .card:focus::after {
+  opacity: 0.08;
+}
+
+html[data-design-theme="material-you"] .card:active::after {
+  opacity: 0.12;
+}
+
+html[data-design-theme="material-you"] .card:hover,
+html[data-design-theme="material-you"] .card:focus {
+  transform: none;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 2px 6px 2px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"][data-design-theme="material-you"] .card {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.5),
+    0 4px 8px 3px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"][data-design-theme="material-you"] .card:hover,
+html[data-theme="dark"][data-design-theme="material-you"] .card:focus {
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    0 6px 12px 4px rgba(0, 0, 0, 0.32);
+}
+
+/* 置顶卡片 = M3 secondary container */
+html[data-design-theme="material-you"] .card.pin {
+  background: rgba(var(--accent-rgb), 0.14);
+}
+
+html[data-theme="dark"][data-design-theme="material-you"] .card.pin {
+  background: rgba(var(--accent-rgb), 0.18);
+}
+
 /* ─── Nord (nordtheme.com) ──────────────────────────────── */
 /* Default: Polar Night (dark) */
 html[data-design-theme="nord"] {
@@ -1710,6 +2133,145 @@ html[data-theme="light"][data-design-theme="nord"] .beian a {
 
 html[data-theme="light"][data-design-theme="nord"] .beian a:hover {
   color: #5e81ac;
+}
+
+/* ═══ Nord 拟真强化：绝对扁平 + Aurora 色系分类条 ═══ */
+
+/* 雪花几何 —— 极淡，且只沿垂直方向缓慢下落 */
+html[data-design-theme="nord"] {
+  --pattern: url("/textures/snowflake.svg");
+  --pattern-size: 128px 221.702px;
+  --pattern-color: rgba(46, 52, 64, 0.05);
+  --pattern-speed: 240s;
+  --pattern-drift-to: 0 221.702px;
+}
+
+html[data-theme="dark"][data-design-theme="nord"] {
+  --pattern-color: rgba(216, 222, 233, 0.05);
+}
+
+html[data-design-theme="nord"] body {
+  font-family:
+    Inter,
+    Roboto,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Noto Sans SC",
+    "PingFang SC",
+    sans-serif;
+  letter-spacing: 0.005em;
+}
+
+html[data-design-theme="nord"] .title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Nord 官网语汇：无投影、无毛玻璃、4px 圆角、1px 描边 */
+html[data-design-theme="nord"] .design-theme-button,
+html[data-design-theme="nord"] .theme-toggle,
+html[data-design-theme="nord"] .design-theme-list {
+  border-radius: 4px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-design-theme="nord"] .design-theme-list [role="option"] {
+  border-radius: 3px;
+  text-align: left;
+}
+
+html[data-design-theme="nord"] .theme-toggle:hover,
+html[data-design-theme="nord"] .design-theme-button:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+html[data-theme="dark"][data-design-theme="nord"] .design-theme-list {
+  background: #3b4252;
+  border-color: #4c566a;
+}
+
+html[data-theme="light"][data-design-theme="nord"] .design-theme-list {
+  background: #e5e9f0;
+  border-color: #d8dee9;
+}
+
+html[data-theme="dark"][data-design-theme="nord"] .card,
+html[data-theme="light"][data-design-theme="nord"] .card {
+  border-radius: 4px;
+  box-shadow: none;
+  overflow: hidden;
+  transition: all 0.18s ease;
+}
+
+html[data-theme="dark"][data-design-theme="nord"] .card:hover,
+html[data-theme="dark"][data-design-theme="nord"] .card:focus,
+html[data-theme="light"][data-design-theme="nord"] .card:hover,
+html[data-theme="light"][data-design-theme="nord"] .card:focus {
+  transform: none;
+  box-shadow: none;
+}
+
+html[data-theme="dark"][data-design-theme="nord"] .card:hover,
+html[data-theme="dark"][data-design-theme="nord"] .card:focus {
+  background: #434c5e;
+}
+
+html[data-theme="light"][data-design-theme="nord"] .card:hover,
+html[data-theme="light"][data-design-theme="nord"] .card:focus {
+  background: #eceff4;
+}
+
+/* Aurora 五色左侧分类条 —— Nord 调色板的标志性用法 */
+html[data-theme="dark"][data-design-theme="nord"] .card::before,
+html[data-theme="light"][data-design-theme="nord"] .card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: #88c0d0;
+  -webkit-mask: none;
+  mask: none;
+  opacity: 1;
+  transition: width 0.18s ease;
+}
+
+html[data-design-theme="nord"] .grid .card:nth-child(5n + 1)::before {
+  background: #bf616a;
+}
+
+html[data-design-theme="nord"] .grid .card:nth-child(5n + 2)::before {
+  background: #d08770;
+}
+
+html[data-design-theme="nord"] .grid .card:nth-child(5n + 3)::before {
+  background: #ebcb8b;
+}
+
+html[data-design-theme="nord"] .grid .card:nth-child(5n + 4)::before {
+  background: #a3be8c;
+}
+
+html[data-design-theme="nord"] .grid .card:nth-child(5n + 5)::before {
+  background: #b48ead;
+}
+
+html[data-design-theme="nord"] .grid .card:hover::before,
+html[data-design-theme="nord"] .grid .card:focus::before {
+  width: 8px;
+}
+
+html[data-design-theme="nord"] .card .single {
+  font-family: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, monospace;
+  font-size: 0.8125rem;
+  opacity: 0.75;
 }
 
 /* ─── Animal Crossing — Sunny Meadow ───────────────────────── */
@@ -1987,6 +2549,92 @@ html[data-theme="dark"][data-design-theme="animal-crossing"] body::before {
   }
 }
 
+/* ═══ Animal Crossing 拟真强化：圆体字、双层描边面板、叶子角标 ═══ */
+
+html[data-design-theme="animal-crossing"] body,
+html[data-design-theme="animal-crossing"] .theme-toggle {
+  font-family:
+    ui-rounded, "Varela Round", Quicksand, "M PLUS Rounded 1c",
+    "Hiragino Maru Gothic ProN", "Yuanti SC", "Microsoft YaHei UI",
+    "PingFang SC", sans-serif;
+  font-weight: 600;
+}
+
+html[data-design-theme="animal-crossing"] .title {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95))
+    drop-shadow(0 3px 0 rgba(160, 140, 110, 0.4));
+}
+
+html[data-theme="dark"][data-design-theme="animal-crossing"] .title {
+  filter: drop-shadow(0 2px 0 rgba(20, 34, 20, 0.9))
+    drop-shadow(0 3px 0 rgba(0, 0, 0, 0.5));
+}
+
+/* AC 面板：大圆角 + 内侧奶油色第二道边 */
+html[data-design-theme="animal-crossing"] .card {
+  border-radius: 22px;
+  box-shadow:
+    rgb(189, 174, 160) 0px 5px 0px 0px,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.85);
+}
+
+html[data-design-theme="animal-crossing"] .card:hover,
+html[data-design-theme="animal-crossing"] .card:focus {
+  box-shadow:
+    rgb(189, 174, 160) 0px 7px 0px 0px,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.95);
+}
+
+html[data-theme="dark"][data-design-theme="animal-crossing"] .card {
+  border-radius: 22px;
+  box-shadow:
+    rgb(15, 30, 15) 0px 5px 0px 0px,
+    inset 0 0 0 3px rgba(158, 217, 138, 0.12);
+}
+
+html[data-theme="dark"][data-design-theme="animal-crossing"] .card:hover,
+html[data-theme="dark"][data-design-theme="animal-crossing"] .card:focus {
+  box-shadow:
+    rgb(15, 30, 15) 0px 7px 0px 0px,
+    inset 0 0 0 3px rgba(158, 217, 138, 0.22);
+}
+
+/* 叶子角标 —— AC 的标志性符号 */
+html[data-design-theme="animal-crossing"] .card::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 0 100% 0 100%;
+  transform: rotate(-20deg);
+  opacity: 0.3;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[data-design-theme="animal-crossing"] .card:hover::after,
+html[data-design-theme="animal-crossing"] .card:focus::after {
+  opacity: 0.7;
+  transform: rotate(10deg) scale(1.15);
+}
+
+html[data-design-theme="animal-crossing"] .card .single {
+  opacity: 0.7;
+  font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design-theme="animal-crossing"] .card::after {
+    transition: none !important;
+    transform: rotate(-20deg) !important;
+  }
+}
+
 /* ─── Minecraft — Stone & Cave / Overworld Day ──────────────── */
 html[data-design-theme="minecraft"] {
   color-scheme: dark;
@@ -2043,8 +2691,8 @@ html[data-design-theme="minecraft"] body::before {
   background-size: 16px 16px;
 }
 
-html[data-design-theme="minecraft"] .design-theme-button,
-html[data-design-theme="minecraft"] .theme-toggle {
+html[data-theme][data-design-theme="minecraft"] .design-theme-button,
+html[data-theme][data-design-theme="minecraft"] .theme-toggle {
   border-radius: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -2071,7 +2719,7 @@ html[data-design-theme="minecraft"] .theme-toggle:active {
     inset -2px -2px 0 rgba(255, 255, 255, 0.12);
 }
 
-html[data-design-theme="minecraft"] .design-theme-list {
+html[data-theme][data-design-theme="minecraft"] .design-theme-list {
   border-radius: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -2266,6 +2914,115 @@ html[data-theme="light"][data-design-theme="minecraft"] .beian a:hover {
   }
 }
 
+/* ═══ Minecraft 拟真强化：像素字与图标、草方块顶条、选中白框、Splash 文字 ═══ */
+
+@keyframes mc-splash {
+  0%,
+  100% {
+    transform: rotate(-16deg) scale(1);
+  }
+  50% {
+    transform: rotate(-16deg) scale(1.09);
+  }
+}
+
+/* 方块噪点 */
+html[data-design-theme="minecraft"] {
+  --pattern: url("/textures/mc-noise.svg");
+  --pattern-size: 32px 32px;
+  --pattern-color: rgba(255, 255, 255, 0.05);
+}
+
+html[data-theme="light"][data-design-theme="minecraft"] {
+  --pattern-color: rgba(0, 0, 0, 0.055);
+}
+
+html[data-design-theme="minecraft"] body,
+html[data-design-theme="minecraft"] .theme-toggle {
+  font-family:
+    Minecraft, "Minecraftia", Silkscreen, "Press Start 2P", ui-monospace,
+    "Courier New", Courier, monospace;
+}
+
+/* 图标按像素风放大，不做平滑 */
+html[data-design-theme="minecraft"] .card .icon,
+html[data-design-theme="minecraft"] .theme-icon {
+  image-rendering: pixelated;
+  filter: none;
+}
+
+/* 卡片顶部草方块切面：草绿 / 深绿 / 泥土 */
+html[data-theme="dark"][data-design-theme="minecraft"] .card::before,
+html[data-theme="light"][data-design-theme="minecraft"] .card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 9px;
+  padding: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    180deg,
+    #7cbd56 0 4px,
+    #5aaa3a 4px 6px,
+    #8b6b3f 6px 9px
+  );
+  -webkit-mask: none;
+  mask: none;
+  opacity: 1;
+}
+
+/* 悬停 = 物品栏选中格的白色描边 */
+html[data-theme="dark"][data-design-theme="minecraft"] .card:hover,
+html[data-theme="dark"][data-design-theme="minecraft"] .card:focus,
+html[data-theme="light"][data-design-theme="minecraft"] .card:hover,
+html[data-theme="light"][data-design-theme="minecraft"] .card:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: -2px;
+}
+
+html[data-design-theme="minecraft"] .card h2 {
+  letter-spacing: 0.02em;
+}
+
+html[data-design-theme="minecraft"] .card .single {
+  font-size: 0.8125rem;
+  opacity: 0.7;
+}
+
+/* 主界面黄色 Splash 文字 */
+html[data-design-theme="minecraft"] .title {
+  position: relative;
+}
+
+html[data-design-theme="minecraft"] .title::after {
+  content: "Also try Terraria!";
+  position: absolute;
+  right: -1.75rem;
+  bottom: -0.7rem;
+  font-size: 0.78rem;
+  color: #ffff55;
+  -webkit-text-fill-color: #ffff55;
+  text-shadow: 2px 2px 0 #3f3f15;
+  transform: rotate(-16deg);
+  transform-origin: center;
+  animation: mc-splash 1s ease-in-out infinite;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  html[data-design-theme="minecraft"] .title::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-design-theme="minecraft"] .title::after {
+    animation: none !important;
+  }
+}
+
 /* ─── Persona 5 — Phantom Red UI ───────────────────────────── */
 html[data-theme="dark"][data-design-theme="persona-5"] {
   color-scheme: dark;
@@ -2454,448 +3211,90 @@ html[data-theme="dark"][data-design-theme="persona-5"] .beian a:hover {
   }
 }
 
-/* ─── NieR: Automata — dark (combat HUD) ─── */
+/* ═══ Persona 5 拟真强化：撕纸剪影卡片、网点半调、倾斜大标题 ═══ */
 
-html[data-theme="dark"][data-design-theme="nier-automata"] {
-  color-scheme: dark;
-
-  --accent: #b8986a;
-  --accent-rgb: 184, 152, 106;
-  --accent-2: #e8dfc8;
-  --accent-3: #c8baa0;
-  --accent-secondary-rgb: 232, 223, 200;
-
-  --page-gradient: #0a0906;
-  --page-texture:
-    radial-gradient(
-      ellipse at 50% 50%,
-      transparent 30%,
-      rgba(0, 0, 0, 0.68) 100%
-    ),
-    linear-gradient(
-      transparent calc(50% - 0.5px),
-      rgba(184, 152, 106, 0.12) calc(50% - 0.5px) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    ),
-    linear-gradient(
-      90deg,
-      transparent calc(50% - 0.5px),
-      rgba(184, 152, 106, 0.12) calc(50% - 0.5px) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px 39px,
-      rgba(184, 152, 106, 0.04) 39px 40px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px 39px,
-      rgba(184, 152, 106, 0.04) 39px 40px
-    );
-  --title-gradient: linear-gradient(
-    90deg,
-    #b8986a 0%,
-    #e8dfc8 50%,
-    #b8986a 100%
-  );
-
-  --control-bg: rgba(10, 9, 6, 0.94);
-  --control-border: rgba(184, 152, 106, 0.45);
-  --control-inset: rgba(184, 152, 106, 0.05);
-  --control-fg: #c8baa0;
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .title {
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  animation: nier-glitch 6s steps(1, end) infinite;
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .design-theme-button,
-html[data-theme="dark"][data-design-theme="nier-automata"] .theme-toggle {
-  border-radius: 0;
-  border-width: 1px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: all 80ms steps(2, end);
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"]
-  .design-theme-button:hover,
-html[data-theme="dark"][data-design-theme="nier-automata"] .theme-toggle:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #080806;
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .design-theme-list {
-  border-radius: 0;
-  border: 1px solid var(--control-border);
-  background: var(--control-bg);
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"]
-  .design-theme-list
-  [role="option"] {
-  border-radius: 0;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  transition: all 60ms steps(2, end);
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"]
-  .design-theme-list
-  [role="option"]:hover,
-html[data-theme="dark"][data-design-theme="nier-automata"]
-  .design-theme-list
-  [role="option"][aria-selected="true"] {
-  background: var(--accent);
-  color: #080806;
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .card {
+/* 撕纸边缘 —— P5 UI 最强的识别符号 */
+html[data-theme="dark"][data-design-theme="persona-5"] .card {
+  border: none;
+  box-shadow: none;
   clip-path: polygon(
-    14px 0%,
-    calc(100% - 14px) 0%,
-    100% 14px,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    14px 100%,
-    0% calc(100% - 14px),
-    0% 14px
+    0% 7px,
+    4% 0%,
+    23% 6px,
+    47% 1px,
+    69% 7px,
+    89% 0%,
+    100% 9px,
+    calc(100% - 5px) 33%,
+    100% 61%,
+    calc(100% - 7px) 87%,
+    100% 100%,
+    79% calc(100% - 7px),
+    55% 100%,
+    31% calc(100% - 6px),
+    9% 100%,
+    0% calc(100% - 8px),
+    6px 65%,
+    0% 37%
   );
-  background: rgba(10, 9, 6, 0.93);
-  border: 1px solid rgba(184, 152, 106, 0.3);
-  border-radius: 0;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow:
-    0 0 10px rgba(184, 152, 106, 0.06),
-    0 8px 24px rgba(0, 0, 0, 0.65);
-  transition: all 120ms steps(3, end);
-  position: relative;
-  overflow: hidden;
+  filter: drop-shadow(7px 7px 0 rgba(255, 31, 45, 0.95));
 }
 
-html[data-theme="dark"][data-design-theme="nier-automata"] .card::before {
+html[data-theme="dark"][data-design-theme="persona-5"] .card:hover,
+html[data-theme="dark"][data-design-theme="persona-5"] .card:focus {
+  border: none;
+  box-shadow: none;
+  filter: drop-shadow(9px 9px 0 #ffffff);
+}
+
+/* 卡面网点 */
+html[data-theme="dark"][data-design-theme="persona-5"] .card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(var(--accent), var(--accent)) top left / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top left / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top right / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top right / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 12px 1px
-      no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 1px 12px
-      no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 12px 1px
-      no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 1px 12px
-      no-repeat;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1;
-  transition: opacity 150ms steps(3, end);
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: rgba(184, 152, 106, 0.85);
-  pointer-events: none;
-  opacity: 0;
-  z-index: 2;
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .card h2 {
-  color: #c8baa0;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .card p {
-  color: rgba(200, 186, 160, 0.6);
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:hover,
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:focus {
-  border-color: rgba(184, 152, 106, 0.75);
-  box-shadow:
-    0 0 16px rgba(184, 152, 106, 0.14),
-    0 12px 32px rgba(0, 0, 0, 0.7);
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:hover::before,
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:focus::before {
-  opacity: 0.9;
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:hover::after,
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:focus::after {
-  animation: nier-scan 0.4s steps(20, end) forwards;
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:hover h2,
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:focus h2 {
-  color: var(--accent);
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:hover p,
-html[data-theme="dark"][data-design-theme="nier-automata"] .card:focus p {
-  color: rgba(200, 186, 160, 0.85);
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .beian a {
-  color: rgba(200, 186, 160, 0.45);
-}
-
-html[data-theme="dark"][data-design-theme="nier-automata"] .beian a:hover {
-  color: var(--accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-theme="dark"][data-design-theme="nier-automata"] .title {
-    animation: none !important;
-  }
-  html[data-theme="dark"][data-design-theme="nier-automata"] .card,
-  html[data-theme="dark"][data-design-theme="nier-automata"]
-    .design-theme-button,
-  html[data-theme="dark"][data-design-theme="nier-automata"] .theme-toggle {
-    transition-duration: 0.01ms !important;
-  }
-  html[data-theme="dark"][data-design-theme="nier-automata"] .card::after {
-    animation: none !important;
-  }
-}
-
-/* ─── NieR: Automata — light (archive) ─── */
-
-html[data-theme="light"][data-design-theme="nier-automata"] {
-  color-scheme: light;
-
-  --accent: #7a6035;
-  --accent-rgb: 122, 96, 53;
-  --accent-2: #2a1f0e;
-  --accent-3: #4a3820;
-  --accent-secondary-rgb: 42, 31, 14;
-
-  --page-gradient: #ede5d4;
-  --page-texture:
-    radial-gradient(
-      ellipse at 50% 50%,
-      transparent 38%,
-      rgba(42, 31, 14, 0.22) 100%
-    ),
-    linear-gradient(
-      transparent calc(50% - 0.5px),
-      rgba(122, 96, 53, 0.14) calc(50% - 0.5px) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    ),
-    linear-gradient(
-      90deg,
-      transparent calc(50% - 0.5px),
-      rgba(122, 96, 53, 0.14) calc(50% - 0.5px) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px 39px,
-      rgba(42, 31, 14, 0.05) 39px 40px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px 39px,
-      rgba(42, 31, 14, 0.05) 39px 40px
-    );
-  --title-gradient: linear-gradient(
-    90deg,
-    #7a6035 0%,
-    #2a1f0e 50%,
-    #7a6035 100%
+  background-image: radial-gradient(
+    rgba(255, 31, 45, 0.6) 1px,
+    transparent 1.3px
   );
-
-  --control-bg: rgba(237, 232, 223, 0.95);
-  --control-border: rgba(139, 105, 20, 0.45);
-  --control-inset: rgba(139, 105, 20, 0.06);
-  --control-fg: #2a1f0e;
+  background-size: 6px 6px;
+  opacity: 0.16;
+  pointer-events: none;
 }
 
-html[data-theme="light"][data-design-theme="nier-automata"] .title {
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"]
-  .design-theme-button,
-html[data-theme="light"][data-design-theme="nier-automata"] .theme-toggle {
-  border-radius: 0;
-  border-width: 1px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: all 80ms steps(2, end);
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"]
-  .design-theme-button:hover,
-html[data-theme="light"][data-design-theme="nier-automata"]
-  .theme-toggle:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ede8df;
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .design-theme-list {
-  border-radius: 0;
-  border: 1px solid var(--control-border);
-  background: var(--control-bg);
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"]
-  .design-theme-list
-  [role="option"] {
-  border-radius: 0;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  transition: all 60ms steps(2, end);
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"]
-  .design-theme-list
-  [role="option"]:hover,
-html[data-theme="light"][data-design-theme="nier-automata"]
-  .design-theme-list
-  [role="option"][aria-selected="true"] {
-  background: var(--accent);
-  color: #ede8df;
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .card {
-  clip-path: polygon(
-    14px 0%,
-    calc(100% - 14px) 0%,
-    100% 14px,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    14px 100%,
-    0% calc(100% - 14px),
-    0% 14px
-  );
-  background: rgba(237, 232, 223, 0.95);
-  border: 1px solid rgba(139, 105, 20, 0.3);
-  border-radius: 0;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: 0 4px 16px rgba(42, 31, 14, 0.1);
-  transition: all 120ms steps(3, end);
-  position: relative;
-  overflow: hidden;
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .card::before {
+/* 页面大面积斜切网点 */
+html[data-theme="dark"][data-design-theme="persona-5"] body::after {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
-  background:
-    linear-gradient(var(--accent), var(--accent)) top left / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top left / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top right / 12px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) top right / 1px 12px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 12px 1px
-      no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom left / 1px 12px
-      no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 12px 1px
-      no-repeat,
-    linear-gradient(var(--accent), var(--accent)) bottom right / 1px 12px
-      no-repeat;
-  opacity: 0;
   pointer-events: none;
-  z-index: 1;
-  transition: opacity 150ms steps(3, end);
+  z-index: 0;
+  background-image: radial-gradient(
+    rgba(255, 31, 45, 0.85) 1px,
+    transparent 1.6px
+  );
+  background-size: 8px 8px;
+  opacity: 0.14;
+  -webkit-mask-image: linear-gradient(-58deg, #000 0%, transparent 42%);
+  mask-image: linear-gradient(-58deg, #000 0%, transparent 42%);
 }
 
-html[data-theme="light"][data-design-theme="nier-automata"] .card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: rgba(139, 105, 20, 0.8);
-  pointer-events: none;
-  opacity: 0;
-  z-index: 2;
+/* 标题：粗窄体、斜切、硬红投影 */
+html[data-theme="dark"][data-design-theme="persona-5"] .title {
+  font-size: 3rem;
+  font-stretch: 87.5%;
+  transform: skew(-6deg);
+  filter: drop-shadow(5px 5px 0 #ff1f2d);
 }
 
-html[data-theme="light"][data-design-theme="nier-automata"] .card h2 {
-  color: #2a1f0e;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+html[data-theme="dark"][data-design-theme="persona-5"] .card .single {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
 }
 
-html[data-theme="light"][data-design-theme="nier-automata"] .card p {
-  color: rgba(42, 31, 14, 0.65);
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .card:hover,
-html[data-theme="light"][data-design-theme="nier-automata"] .card:focus {
-  border-color: rgba(139, 105, 20, 0.7);
-  box-shadow:
-    0 0 12px rgba(139, 105, 20, 0.12),
-    0 8px 24px rgba(42, 31, 14, 0.15);
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .card:hover::before,
-html[data-theme="light"][data-design-theme="nier-automata"]
-  .card:focus::before {
-  opacity: 0.8;
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .card:hover::after,
-html[data-theme="light"][data-design-theme="nier-automata"] .card:focus::after {
-  animation: nier-scan 0.4s steps(20, end) forwards;
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .card:hover h2,
-html[data-theme="light"][data-design-theme="nier-automata"] .card:focus h2 {
-  color: var(--accent);
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .card:hover p,
-html[data-theme="light"][data-design-theme="nier-automata"] .card:focus p {
-  color: rgba(42, 31, 14, 0.85);
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .beian a {
-  color: rgba(42, 31, 14, 0.5);
-}
-
-html[data-theme="light"][data-design-theme="nier-automata"] .beian a:hover {
-  color: var(--accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-theme="light"][data-design-theme="nier-automata"] .card,
-  html[data-theme="light"][data-design-theme="nier-automata"]
-    .design-theme-button,
-  html[data-theme="light"][data-design-theme="nier-automata"] .theme-toggle {
-    transition-duration: 0.01ms !important;
-  }
-  html[data-theme="light"][data-design-theme="nier-automata"] .card::after {
-    animation: none !important;
+@media (max-width: 600px) {
+  html[data-theme="dark"][data-design-theme="persona-5"] .title {
+    font-size: 2.2rem;
   }
 }
 
@@ -2934,11 +3333,7 @@ html[data-theme="dark"][data-design-theme="monogatari"] {
   --accent-secondary-rgb: 200, 56, 72;
 
   --page-gradient: #080808;
-  --page-texture: repeating-linear-gradient(
-    -65deg,
-    transparent 0px 28px,
-    rgba(224, 80, 96, 0.045) 28px 29px
-  );
+  --page-texture: none;
   --title-gradient: linear-gradient(90deg, #e05060 0%, #f06878 100%);
 
   --control-bg: rgba(18, 18, 18, 0.96);
@@ -3151,7 +3546,7 @@ html[data-theme="dark"][data-design-theme="monogatari"] .card:focus p {
 }
 
 html[data-theme="dark"][data-design-theme="monogatari"] .beian a {
-  color: rgba(240, 240, 240, 0.3);
+  color: rgba(240, 240, 240, 0.58);
 }
 
 html[data-theme="dark"][data-design-theme="monogatari"] .beian a:hover {
@@ -3201,11 +3596,7 @@ html[data-theme="light"][data-design-theme="monogatari"] {
   --accent-secondary-rgb: 200, 56, 72;
 
   --page-gradient: #ffffff;
-  --page-texture: repeating-linear-gradient(
-    -65deg,
-    transparent 0px 28px,
-    rgba(224, 80, 96, 0.055) 28px 29px
-  );
+  --page-texture: none;
   --title-gradient: linear-gradient(90deg, #e05060 0%, #f06878 100%);
 
   --control-bg: rgba(255, 255, 255, 0.96);
@@ -3311,7 +3702,7 @@ html[data-theme="light"][data-design-theme="monogatari"] .card h2 {
 }
 
 html[data-theme="light"][data-design-theme="monogatari"] .card p {
-  color: rgba(26, 26, 26, 0.5);
+  color: rgba(26, 26, 26, 0.72);
 }
 
 /* Hover tints per character */
@@ -3417,7 +3808,7 @@ html[data-theme="light"][data-design-theme="monogatari"] .card:focus p {
 }
 
 html[data-theme="light"][data-design-theme="monogatari"] .beian a {
-  color: rgba(26, 26, 26, 0.35);
+  color: rgba(26, 26, 26, 0.62);
 }
 
 html[data-theme="light"][data-design-theme="monogatari"] .beian a:hover {
@@ -3430,6 +3821,71 @@ html[data-theme="light"][data-design-theme="monogatari"] .beian a:hover {
   html[data-theme="light"][data-design-theme="monogatari"] .theme-toggle {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ═══ 物語系列 拟真强化：明朝体、竖排片名水印 ═══ */
+
+html[data-theme="dark"][data-design-theme="monogatari"] body,
+html[data-theme="light"][data-design-theme="monogatari"] body,
+html[data-theme="dark"][data-design-theme="monogatari"] .title,
+html[data-theme="light"][data-design-theme="monogatari"] .title,
+html[data-theme="dark"][data-design-theme="monogatari"] .theme-toggle,
+html[data-theme="light"][data-design-theme="monogatari"] .theme-toggle,
+html[data-theme="dark"][data-design-theme="monogatari"] .card h2,
+html[data-theme="light"][data-design-theme="monogatari"] .card h2,
+html[data-theme="dark"][data-design-theme="monogatari"] .card p,
+html[data-theme="light"][data-design-theme="monogatari"] .card p {
+  font-family:
+    "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "Songti SC",
+    "Source Han Serif SC", "Noto Serif SC", Georgia, serif;
+}
+
+/* SHAFT 式三角构成 */
+html[data-design-theme="monogatari"] {
+  --pattern: url("/textures/shaft-tri.svg");
+  --pattern-size: 252px 218.239px;
+  --pattern-color: rgba(var(--mono-pink-rgb), 0.05);
+  --pattern-speed: 260s;
+  --pattern-drift-to: 252px 218.239px;
+}
+
+html[data-theme="dark"][data-design-theme="monogatari"] {
+  --pattern-color: rgba(var(--mono-pink-rgb), 0.055);
+}
+
+html[data-design-theme="monogatari"] .title {
+  letter-spacing: 0.12em;
+}
+
+/* SHAFT 式竖排大字水印 */
+html[data-design-theme="monogatari"] .main::before {
+  content: "物語";
+  position: fixed;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-size: 5.5rem;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  color: rgba(var(--mono-pink-rgb), 0.09);
+  pointer-events: none;
+  z-index: -1;
+  font-family:
+    "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "Songti SC",
+    "Source Han Serif SC", "Noto Serif SC", serif;
+}
+
+@media (max-width: 1100px) {
+  html[data-design-theme="monogatari"] .main::before {
+    display: none;
+  }
+}
+
+html[data-design-theme="monogatari"] .card .single {
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
 }
 
 /* ─── Fallout — dark (Pip-Boy terminal) ─── */
@@ -3447,17 +3903,11 @@ html[data-theme="dark"][data-design-theme="fallout"] {
   --accent-secondary-rgb: 57, 255, 20;
 
   --page-gradient: #060d00;
-  --page-texture:
-    radial-gradient(
-      ellipse at 50% 40%,
-      rgba(57, 255, 20, 0.06) 0%,
-      transparent 65%
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px 2px,
-      rgba(0, 0, 0, 0.22) 2px 3px
-    );
+  --page-texture: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(57, 255, 20, 0.06) 0%,
+    transparent 65%
+  );
   --title-gradient: linear-gradient(90deg, #39ff14 0%, #7fff60 100%);
 
   --control-bg: rgba(6, 13, 0, 0.96);
@@ -3577,7 +4027,7 @@ html[data-theme="dark"][data-design-theme="fallout"] .card:focus p {
 }
 
 html[data-theme="dark"][data-design-theme="fallout"] .beian a {
-  color: rgba(57, 255, 20, 0.3);
+  color: rgba(57, 255, 20, 0.62);
   font-family: ui-monospace, monospace;
 }
 
@@ -3717,7 +4167,7 @@ html[data-theme="light"][data-design-theme="fallout"] .card h2 {
 }
 
 html[data-theme="light"][data-design-theme="fallout"] .card p {
-  color: rgba(26, 44, 91, 0.55);
+  color: rgba(26, 44, 91, 0.78);
   font-family: ui-monospace, "Courier New", monospace;
   font-size: 0.88em;
 }
@@ -3741,7 +4191,7 @@ html[data-theme="light"][data-design-theme="fallout"] .card:focus p {
 }
 
 html[data-theme="light"][data-design-theme="fallout"] .beian a {
-  color: rgba(26, 44, 91, 0.35);
+  color: rgba(26, 44, 91, 0.7);
   font-family: ui-monospace, monospace;
 }
 
@@ -3755,4 +4205,2116 @@ html[data-theme="light"][data-design-theme="fallout"] .beian a:hover {
   html[data-theme="light"][data-design-theme="fallout"] .theme-toggle {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ═══ Fallout 拟真强化：Pip-Boy 提示符与光标、CRT 曲面暗角与电压闪烁 ═══ */
+
+@keyframes fo-flicker {
+  0%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.86;
+  }
+  98% {
+    opacity: 1;
+  }
+  99% {
+    opacity: 0.93;
+  }
+}
+
+/* 终端条目提示符 */
+html[data-theme="dark"][data-design-theme="fallout"] .card h2::before {
+  content: "> ";
+  opacity: 0.8;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card:hover h2::after,
+html[data-theme="dark"][data-design-theme="fallout"] .card:focus h2::after {
+  content: "\2588";
+  margin-left: 6px;
+  animation: terminal-cursor-blink 1s step-end infinite;
+}
+
+html[data-theme="dark"][data-design-theme="fallout"] .card .single {
+  opacity: 0.7;
+  font-size: 0.78rem;
+}
+
+/* CRT：球面暗角 + 扫描线 + 电压闪烁 */
+html[data-theme="dark"][data-design-theme="fallout"] body::after {
+  background:
+    radial-gradient(
+      ellipse 120% 125% at 50% 50%,
+      transparent 52%,
+      rgba(0, 0, 0, 0.55) 82%,
+      rgba(0, 0, 0, 0.9) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(57, 255, 20, 0.03) 3px,
+      rgba(57, 255, 20, 0.03) 4px
+    );
+  animation: fo-flicker 5s steps(1, end) infinite;
+}
+
+/* Vault-Tec 印刷品：粗描边 + 蓝底黄字标题条 */
+html[data-theme="light"][data-design-theme="fallout"] .card {
+  border: 2px solid var(--fo-navy);
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card::before {
+  width: 8px;
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card h2::before {
+  content: "\25B8";
+  margin-right: 6px;
+  color: var(--fo-yellow);
+  -webkit-text-stroke: 0.4px var(--fo-navy);
+}
+
+html[data-theme="light"][data-design-theme="fallout"] .card .single {
+  opacity: 0.7;
+  font-size: 0.78rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"][data-design-theme="fallout"] body::after {
+    animation: none !important;
+  }
+  html[data-theme="dark"][data-design-theme="fallout"] .card:hover h2::after,
+  html[data-theme="dark"][data-design-theme="fallout"] .card:focus h2::after {
+    animation: none !important;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   以下主题统一使用 html[data-theme][data-design-theme="X"] 作为前缀。
+   [data-theme] 由 setTheme() 在初始化时必定写入，这里带上它只是为了让
+   权重达到 (0,3,x)，从而压过上面那段通用深色规则；深浅差异全部通过
+   各主题自己的 CSS 变量表达，需要单独区分时再用 [data-theme="dark"]。
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ═══ 新粗野主义 ═══ */
+
+html[data-theme][data-design-theme="neo-brutalism"] {
+  color-scheme: light;
+
+  --nb-line: #000000;
+  --nb-surface: #ffffff;
+  --nb-fg: #000000;
+  --nb-fg-2: #3d3d3d;
+  --nb-c1: #ff5470;
+  --nb-c2: #00c2ff;
+  --nb-c3: #ffd400;
+  --nb-c4: #00e08f;
+  --nb-c5: #b388ff;
+
+  --accent: #ff5470;
+  --accent-rgb: 255, 84, 112;
+  --accent-2: #00c2ff;
+  --accent-3: #ffd400;
+  --accent-secondary-rgb: 0, 194, 255;
+
+  --page-gradient: #f4f1e8;
+  --page-texture:
+    radial-gradient(
+      circle at 12% 14%,
+      rgba(255, 212, 0, 0.35) 0 90px,
+      transparent 91px
+    ),
+    radial-gradient(
+      circle at 88% 22%,
+      rgba(0, 194, 255, 0.28) 0 120px,
+      transparent 121px
+    ),
+    radial-gradient(
+      circle at 78% 88%,
+      rgba(255, 84, 112, 0.24) 0 140px,
+      transparent 141px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 14px,
+      rgba(0, 0, 0, 0.035) 14px 16px
+    );
+  --title-gradient: none;
+
+  --control-bg: #ffffff;
+  --control-border: #000000;
+  --control-inset: transparent;
+  --control-fg: #000000;
+}
+
+html[data-theme="dark"][data-design-theme="neo-brutalism"] {
+  color-scheme: dark;
+
+  --nb-line: #ffffff;
+  --nb-surface: #171717;
+  --nb-fg: #ffffff;
+  --nb-fg-2: #c4c4c4;
+
+  --page-gradient: #0f0f0f;
+  --page-texture:
+    radial-gradient(
+      circle at 12% 14%,
+      rgba(255, 212, 0, 0.16) 0 90px,
+      transparent 91px
+    ),
+    radial-gradient(
+      circle at 88% 22%,
+      rgba(0, 194, 255, 0.14) 0 120px,
+      transparent 121px
+    ),
+    radial-gradient(
+      circle at 78% 88%,
+      rgba(255, 84, 112, 0.12) 0 140px,
+      transparent 141px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 14px,
+      rgba(255, 255, 255, 0.035) 14px 16px
+    );
+
+  --control-bg: #171717;
+  --control-border: #ffffff;
+  --control-fg: #ffffff;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] body,
+html[data-theme][data-design-theme="neo-brutalism"] .theme-toggle {
+  font-family:
+    "Archivo Black", "Arial Black", Inter, "Helvetica Neue", "PingFang SC",
+    "Microsoft YaHei UI", sans-serif;
+  color: var(--nb-fg);
+  font-weight: 700;
+}
+
+/* 标题就是一块贴上去的牌子 */
+html[data-theme][data-design-theme="neo-brutalism"] .title {
+  background: var(--nb-c3);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #000000;
+  color: #000000;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  border: 3px solid #000000;
+  box-shadow: 8px 8px 0 #000000;
+  padding: 0.35em 0.7em;
+  margin: 1rem 0 1.5rem;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .design-theme-button,
+html[data-theme][data-design-theme="neo-brutalism"] .theme-toggle,
+html[data-theme][data-design-theme="neo-brutalism"] .design-theme-list {
+  border-radius: 0;
+  border: 3px solid var(--nb-line);
+  background: var(--control-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 4px 4px 0 var(--nb-line);
+  font-weight: 800;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .design-theme-button:hover,
+html[data-theme][data-design-theme="neo-brutalism"] .theme-toggle:hover {
+  background: var(--nb-c3);
+  color: #000000;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--nb-line);
+  border-color: var(--nb-line);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .design-theme-button:active,
+html[data-theme][data-design-theme="neo-brutalism"] .theme-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--nb-line);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"]
+  .design-theme-list
+  [role="option"] {
+  border-radius: 0;
+  font-weight: 800;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme][data-design-theme="neo-brutalism"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--nb-c1);
+  color: #000000;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .card {
+  background: var(--nb-surface);
+  border: 3px solid var(--nb-line);
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 7px 7px 0 var(--nb-line);
+  transform: none;
+  transition: all 0.12s cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .card::before {
+  display: none;
+}
+
+/* 每张卡一个高饱和底色 */
+html[data-theme][data-design-theme="neo-brutalism"]
+  .grid
+  .card:nth-child(5n + 1) {
+  background: var(--nb-c1);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"]
+  .grid
+  .card:nth-child(5n + 2) {
+  background: var(--nb-c2);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"]
+  .grid
+  .card:nth-child(5n + 3) {
+  background: var(--nb-c3);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"]
+  .grid
+  .card:nth-child(5n + 4) {
+  background: var(--nb-c4);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"]
+  .grid
+  .card:nth-child(5n + 5) {
+  background: var(--nb-c5);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .card h2,
+html[data-theme][data-design-theme="neo-brutalism"] .card p,
+html[data-theme][data-design-theme="neo-brutalism"] .card:hover h2,
+html[data-theme][data-design-theme="neo-brutalism"] .card:focus h2,
+html[data-theme][data-design-theme="neo-brutalism"] .card:hover p,
+html[data-theme][data-design-theme="neo-brutalism"] .card:focus p {
+  color: #000000;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .card h2 {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .card p {
+  font-weight: 600;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .card .single {
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .card:hover,
+html[data-theme][data-design-theme="neo-brutalism"] .card:focus {
+  transform: translate(-4px, -4px);
+  box-shadow: 11px 11px 0 var(--nb-line);
+  border-color: var(--nb-line);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--nb-line);
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .beian a {
+  color: var(--nb-fg-2);
+  font-weight: 700;
+}
+
+html[data-theme][data-design-theme="neo-brutalism"] .beian a:hover {
+  color: var(--nb-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme][data-design-theme="neo-brutalism"] .card,
+  html[data-theme][data-design-theme="neo-brutalism"] .design-theme-button,
+  html[data-theme][data-design-theme="neo-brutalism"] .theme-toggle {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* ═══ 蒸汽波（强制深色） ═══ */
+
+html[data-theme][data-design-theme="vaporwave"] {
+  color-scheme: dark;
+
+  --vw-pink: #ff6ad5;
+  --vw-cyan: #94d0ff;
+  --vw-purple: #c774e8;
+  --vw-deep: #1a0b2e;
+
+  --accent: #ff6ad5;
+  --accent-rgb: 255, 106, 213;
+  --accent-2: #94d0ff;
+  --accent-3: #c774e8;
+  --accent-secondary-rgb: 148, 208, 255;
+
+  /* 天空落在 60% 的地平线上，其下是暗色地面 */
+  --page-gradient: linear-gradient(
+    180deg,
+    #120726 0%,
+    #2b1055 20%,
+    #6b2a8a 38%,
+    #d94ea8 50%,
+    #ff8a5c 58%,
+    #1a0b2e 60%,
+    #0b0418 100%
+  );
+  --page-texture:
+    linear-gradient(180deg, transparent 0 60%, #0b0418 60% 100%),
+    radial-gradient(
+      circle 150px at 50% 48%,
+      #ffe259 0%,
+      #ff9a3c 42%,
+      #ff4f81 78%,
+      transparent 79%
+    );
+  --title-gradient: linear-gradient(
+    90deg,
+    #ff6ad5 0%,
+    #c774e8 40%,
+    #94d0ff 100%
+  );
+
+  --control-bg: rgba(26, 11, 46, 0.72);
+  --control-border: rgba(255, 106, 213, 0.7);
+  --control-inset: transparent;
+  --control-fg: #ffe9fb;
+}
+
+/* 透视网格地平线 */
+html[data-theme][data-design-theme="vaporwave"] body::after {
+  content: "";
+  position: fixed;
+  left: -80%;
+  right: -80%;
+  bottom: 0;
+  height: 150vh;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 106, 213, 0.85) 0 2px,
+      transparent 2px 62px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(148, 208, 255, 0.75) 0 2px,
+      transparent 2px 44px
+    );
+  transform: perspective(1000px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 24%);
+}
+
+html[data-theme][data-design-theme="vaporwave"] body,
+html[data-theme][data-design-theme="vaporwave"] .theme-toggle {
+  color: #ffe9fb;
+  letter-spacing: 0.1em;
+}
+
+html[data-theme][data-design-theme="vaporwave"] .title {
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  filter: drop-shadow(-3px 0 rgba(255, 106, 213, 0.85))
+    drop-shadow(3px 0 rgba(148, 208, 255, 0.85));
+}
+
+html[data-theme][data-design-theme="vaporwave"] .design-theme-button,
+html[data-theme][data-design-theme="vaporwave"] .theme-toggle,
+html[data-theme][data-design-theme="vaporwave"] .design-theme-list {
+  border-radius: 2px;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  box-shadow:
+    0 0 0 1px rgba(148, 208, 255, 0.3),
+    0 0 16px rgba(255, 106, 213, 0.35);
+  letter-spacing: 0.12em;
+}
+
+html[data-theme][data-design-theme="vaporwave"] .theme-toggle {
+  cursor: not-allowed;
+}
+
+html[data-theme][data-design-theme="vaporwave"] .design-theme-button:hover {
+  transform: none;
+  border-color: var(--vw-cyan);
+  color: var(--vw-cyan);
+}
+
+html[data-theme][data-design-theme="vaporwave"]
+  .design-theme-list
+  [role="option"] {
+  border-radius: 0;
+  letter-spacing: 0.1em;
+}
+
+html[data-theme][data-design-theme="vaporwave"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme][data-design-theme="vaporwave"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: rgba(255, 106, 213, 0.28);
+  color: #ffffff;
+}
+
+html[data-theme][data-design-theme="vaporwave"] .card {
+  background: rgba(26, 11, 46, 0.5);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(255, 106, 213, 0.65);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(148, 208, 255, 0.28),
+    0 0 26px rgba(255, 106, 213, 0.3);
+  transform: none;
+}
+
+html[data-theme][data-design-theme="vaporwave"] .card::before {
+  display: none;
+}
+
+html[data-theme][data-design-theme="vaporwave"] .card h2 {
+  color: #ffffff;
+  letter-spacing: 0.16em;
+  text-shadow:
+    -2px 0 rgba(255, 106, 213, 0.9),
+    2px 0 rgba(148, 208, 255, 0.9);
+}
+
+html[data-theme][data-design-theme="vaporwave"] .card p {
+  color: rgba(255, 233, 251, 0.72);
+}
+
+html[data-theme][data-design-theme="vaporwave"] .card .single {
+  color: var(--vw-cyan);
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+html[data-theme][data-design-theme="vaporwave"] .card:hover,
+html[data-theme][data-design-theme="vaporwave"] .card:focus {
+  transform: translateY(-3px);
+  border-color: var(--vw-cyan);
+  box-shadow:
+    0 0 0 1px rgba(255, 106, 213, 0.5),
+    0 0 40px rgba(199, 116, 232, 0.55);
+}
+
+html[data-theme][data-design-theme="vaporwave"] .card:hover h2,
+html[data-theme][data-design-theme="vaporwave"] .card:focus h2 {
+  color: #ffffff;
+}
+
+html[data-theme][data-design-theme="vaporwave"] .card:hover p,
+html[data-theme][data-design-theme="vaporwave"] .card:focus p {
+  color: #ffe9fb;
+}
+
+html[data-theme][data-design-theme="vaporwave"] .beian a {
+  color: rgba(255, 233, 251, 0.75);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 8px rgba(11, 4, 24, 0.9);
+}
+
+html[data-theme][data-design-theme="vaporwave"] .beian a:hover {
+  color: var(--vw-cyan);
+}
+
+/* ═══ 墨水屏 —— 纯灰阶、零动效 ═══ */
+
+html[data-theme][data-design-theme="e-ink"] {
+  color-scheme: light;
+
+  --ei-bg: #f3f2ee;
+  --ei-surface: #ffffff;
+  --ei-fg: #111111;
+  --ei-fg-2: #4d4d4d;
+  --ei-fg-3: #666666;
+  --ei-line: #111111;
+
+  --accent: #111111;
+  --accent-rgb: 17, 17, 17;
+  --accent-2: #4d4d4d;
+  --accent-3: #7a7a7a;
+  --accent-secondary-rgb: 122, 122, 122;
+
+  --page-gradient: var(--ei-bg);
+  --page-texture: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    rgba(17, 17, 17, 0.012) 2px 3px
+  );
+  --title-gradient: linear-gradient(0deg, var(--ei-fg), var(--ei-fg));
+
+  --control-bg: var(--ei-surface);
+  --control-border: var(--ei-line);
+  --control-inset: transparent;
+  --control-fg: var(--ei-fg);
+}
+
+html[data-theme="dark"][data-design-theme="e-ink"] {
+  color-scheme: dark;
+
+  --ei-bg: #0a0a0a;
+  --ei-surface: #141414;
+  --ei-fg: #f0f0f0;
+  --ei-fg-2: #b4b4b4;
+  --ei-fg-3: #9a9a9a;
+  --ei-line: #e8e8e8;
+
+  --accent: #f0f0f0;
+  --accent-rgb: 240, 240, 240;
+  --accent-2: #b4b4b4;
+  --accent-3: #808080;
+
+  --page-texture: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    rgba(240, 240, 240, 0.014) 2px 3px
+  );
+}
+
+/* 电子墨水没有过渡动画 */
+html[data-theme][data-design-theme="e-ink"] *,
+html[data-theme][data-design-theme="e-ink"] *::before,
+html[data-theme][data-design-theme="e-ink"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+html[data-theme][data-design-theme="e-ink"] body,
+html[data-theme][data-design-theme="e-ink"] .theme-toggle {
+  font-family:
+    "Iowan Old Style", Charter, Georgia, "Songti SC", "Source Han Serif SC",
+    "Noto Serif SC", serif;
+  color: var(--ei-fg);
+}
+
+html[data-theme][data-design-theme="e-ink"] .title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--ei-line);
+}
+
+html[data-theme][data-design-theme="e-ink"] .design-theme-button,
+html[data-theme][data-design-theme="e-ink"] .theme-toggle,
+html[data-theme][data-design-theme="e-ink"] .design-theme-list {
+  border-radius: 0;
+  border: 1px solid var(--ei-line);
+  background: var(--ei-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+html[data-theme][data-design-theme="e-ink"] .design-theme-button:hover,
+html[data-theme][data-design-theme="e-ink"] .theme-toggle:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--ei-fg);
+  color: var(--ei-bg);
+  border-color: var(--ei-line);
+}
+
+html[data-theme][data-design-theme="e-ink"] .theme-icon {
+  filter: grayscale(1) contrast(1.4);
+}
+
+html[data-theme][data-design-theme="e-ink"] .design-theme-list [role="option"] {
+  border-radius: 0;
+}
+
+html[data-theme][data-design-theme="e-ink"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme][data-design-theme="e-ink"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--ei-fg);
+  color: var(--ei-bg);
+}
+
+html[data-theme][data-design-theme="e-ink"] .card {
+  background: var(--ei-surface);
+  border: 1px solid var(--ei-line);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+}
+
+html[data-theme][data-design-theme="e-ink"] .card::before {
+  display: none;
+}
+
+html[data-theme][data-design-theme="e-ink"] .card .icon {
+  filter: grayscale(1) contrast(1.35);
+}
+
+html[data-theme][data-design-theme="e-ink"] .card h2 {
+  color: var(--ei-fg);
+  font-weight: 700;
+}
+
+html[data-theme][data-design-theme="e-ink"] .card p {
+  color: var(--ei-fg-2);
+}
+
+html[data-theme][data-design-theme="e-ink"] .card .single {
+  color: var(--ei-fg-3);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 0.78rem;
+}
+
+/* 悬停 = 一次整片反色刷新 */
+html[data-theme][data-design-theme="e-ink"] .card:hover,
+html[data-theme][data-design-theme="e-ink"] .card:focus {
+  transform: none;
+  box-shadow: none;
+  background: var(--ei-fg);
+  border-color: var(--ei-fg);
+}
+
+html[data-theme][data-design-theme="e-ink"] .card:hover h2,
+html[data-theme][data-design-theme="e-ink"] .card:focus h2,
+html[data-theme][data-design-theme="e-ink"] .card:hover p,
+html[data-theme][data-design-theme="e-ink"] .card:focus p {
+  color: var(--ei-bg);
+}
+
+html[data-theme][data-design-theme="e-ink"] .card:hover .icon,
+html[data-theme][data-design-theme="e-ink"] .card:focus .icon {
+  filter: grayscale(1) contrast(1.35) invert(1);
+}
+
+html[data-theme][data-design-theme="e-ink"] .beian a {
+  color: var(--ei-fg-3);
+}
+
+html[data-theme][data-design-theme="e-ink"] .beian a:hover {
+  color: var(--ei-fg);
+}
+
+/* ═══ 液态玻璃（iOS 26） ═══ */
+
+html[data-theme][data-design-theme="liquid-glass"] {
+  color-scheme: light;
+
+  --lg-fg: #10131a;
+  --lg-fg-2: rgba(16, 19, 26, 0.62);
+  --lg-tint: rgba(255, 255, 255, 0.5);
+  --lg-tint-2: rgba(255, 255, 255, 0.34);
+  --lg-edge: rgba(255, 255, 255, 0.75);
+  --lg-spec: rgba(255, 255, 255, 0.85);
+  --lg-drop: rgba(24, 30, 48, 0.16);
+
+  --accent: #0a84ff;
+  --accent-rgb: 10, 132, 255;
+  --accent-2: #ff375f;
+  --accent-3: #30d158;
+  --accent-secondary-rgb: 255, 55, 95;
+
+  --page-gradient: linear-gradient(
+    150deg,
+    #ffd8a8 0%,
+    #ffa8d5 26%,
+    #b0a8ff 54%,
+    #8fd6ff 78%,
+    #c6f5e4 100%
+  );
+  --page-texture:
+    radial-gradient(
+      circle at 20% 22%,
+      rgba(255, 255, 255, 0.55) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 82% 76%,
+      rgba(255, 255, 255, 0.4) 0%,
+      transparent 46%
+    );
+  --title-gradient: linear-gradient(180deg, #ffffff 0%, #e6edff 100%);
+
+  --control-bg: rgba(255, 255, 255, 0.42);
+  --control-border: rgba(255, 255, 255, 0.7);
+  --control-inset: rgba(255, 255, 255, 0.9);
+  --control-fg: #10131a;
+}
+
+html[data-theme="dark"][data-design-theme="liquid-glass"] {
+  color-scheme: dark;
+
+  --lg-fg: #f5f6fa;
+  --lg-fg-2: rgba(245, 246, 250, 0.66);
+  --lg-tint: rgba(255, 255, 255, 0.12);
+  --lg-tint-2: rgba(255, 255, 255, 0.07);
+  --lg-edge: rgba(255, 255, 255, 0.28);
+  --lg-spec: rgba(255, 255, 255, 0.42);
+  --lg-drop: rgba(0, 0, 0, 0.45);
+
+  --accent: #64d2ff;
+  --accent-rgb: 100, 210, 255;
+
+  --page-gradient: linear-gradient(
+    150deg,
+    #2a1a4a 0%,
+    #4a1f5c 26%,
+    #1f2a63 54%,
+    #10314f 78%,
+    #0b1a2e 100%
+  );
+  --page-texture:
+    radial-gradient(
+      circle at 20% 22%,
+      rgba(120, 90, 255, 0.4) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 82% 76%,
+      rgba(0, 190, 255, 0.32) 0%,
+      transparent 46%
+    );
+
+  --control-bg: rgba(255, 255, 255, 0.1);
+  --control-border: rgba(255, 255, 255, 0.24);
+  --control-inset: rgba(255, 255, 255, 0.22);
+  --control-fg: #f5f6fa;
+}
+
+html[data-theme][data-design-theme="liquid-glass"] body,
+html[data-theme][data-design-theme="liquid-glass"] .theme-toggle {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Helvetica Neue", sans-serif;
+  color: var(--lg-fg);
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.28));
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .design-theme-button,
+html[data-theme][data-design-theme="liquid-glass"] .theme-toggle,
+html[data-theme][data-design-theme="liquid-glass"] .design-theme-list {
+  border-radius: 9999px;
+  border: 1px solid var(--lg-edge);
+  background: var(--control-bg);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  box-shadow:
+    inset 0 1px 0 var(--lg-spec),
+    inset 0 -1px 0 var(--lg-tint-2),
+    0 6px 22px var(--lg-drop);
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .design-theme-list {
+  border-radius: 22px;
+  padding: 6px;
+  /* 菜单要压住背后的彩色壁纸，比卡片更实一档 */
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+}
+
+html[data-theme="dark"][data-design-theme="liquid-glass"] .design-theme-list {
+  background: rgba(20, 22, 34, 0.82);
+}
+
+html[data-theme][data-design-theme="liquid-glass"]
+  .design-theme-list
+  [role="option"] {
+  border-radius: 9999px;
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .design-theme-button:hover,
+html[data-theme][data-design-theme="liquid-glass"] .theme-toggle:hover {
+  background: var(--lg-tint);
+  border-color: var(--lg-spec);
+  color: var(--lg-fg);
+}
+
+/* 卡片：厚玻璃 + 顶部弧形反光 */
+html[data-theme][data-design-theme="liquid-glass"] .card {
+  background: var(--control-bg);
+  backdrop-filter: blur(34px) saturate(200%);
+  -webkit-backdrop-filter: blur(34px) saturate(200%);
+  border: 1px solid var(--lg-edge);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 var(--lg-spec),
+    inset 0 -1px 0 var(--lg-tint-2),
+    inset 0 0 30px var(--lg-tint-2),
+    0 12px 34px var(--lg-drop);
+  transition: all 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 55%;
+  padding: 0;
+  border-radius: 28px 28px 50% 50%;
+  background: linear-gradient(
+    180deg,
+    var(--lg-spec) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 100%
+  );
+  -webkit-mask: none;
+  mask: none;
+  opacity: 0.42;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .card h2 {
+  color: var(--lg-fg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .card p {
+  color: var(--lg-fg-2);
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .card .single {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .card:hover,
+html[data-theme][data-design-theme="liquid-glass"] .card:focus {
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--lg-spec);
+  background: var(--lg-tint);
+  box-shadow:
+    inset 0 1px 0 var(--lg-spec),
+    inset 0 -1px 0 var(--lg-tint-2),
+    inset 0 0 40px var(--lg-tint-2),
+    0 22px 50px var(--lg-drop);
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .card:hover::before,
+html[data-theme][data-design-theme="liquid-glass"] .card:focus::before {
+  opacity: 0.72;
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .card:hover h2,
+html[data-theme][data-design-theme="liquid-glass"] .card:focus h2 {
+  color: var(--lg-fg);
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .card:hover p,
+html[data-theme][data-design-theme="liquid-glass"] .card:focus p {
+  color: var(--lg-fg);
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .beian a {
+  color: var(--lg-fg-2);
+}
+
+html[data-theme][data-design-theme="liquid-glass"] .beian a:hover {
+  color: var(--lg-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme][data-design-theme="liquid-glass"] .card {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* ═══ 平行宇宙 —— 错版印刷 + 半调网点 ═══ */
+
+@keyframes sv-chromatic {
+  0%,
+  100% {
+    text-shadow:
+      -2px 0 #ff2e63,
+      2px 0 #08d9d6;
+  }
+  50% {
+    text-shadow:
+      -4px 0 #ff2e63,
+      4px 0 #08d9d6;
+  }
+}
+
+html[data-theme][data-design-theme="spider-verse"] {
+  color-scheme: dark;
+
+  --sv-red: #ff2e63;
+  --sv-cyan: #08d9d6;
+  --sv-yellow: #ffd93d;
+  --sv-line: #0d0221;
+  --sv-surface: #ffffff;
+  --sv-fg: #0d0221;
+  --sv-fg-2: #45385f;
+
+  --accent: #ff2e63;
+  --accent-rgb: 255, 46, 99;
+  --accent-2: #08d9d6;
+  --accent-3: #ffd93d;
+  --accent-secondary-rgb: 8, 217, 214;
+
+  --page-gradient: #0d0221;
+  --page-texture:
+    radial-gradient(
+      circle at 18% 20%,
+      rgba(255, 46, 99, 0.35) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 84% 74%,
+      rgba(8, 217, 214, 0.28) 0%,
+      transparent 46%
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.16) 1.1px, transparent 1.4px);
+  --title-gradient: linear-gradient(0deg, #ffffff, #ffffff);
+
+  --control-bg: #ffffff;
+  --control-border: #0d0221;
+  --control-inset: transparent;
+  --control-fg: #0d0221;
+}
+
+html[data-theme="light"][data-design-theme="spider-verse"] {
+  color-scheme: light;
+
+  --page-gradient: #f7f1e1;
+  --page-texture:
+    radial-gradient(
+      circle at 18% 20%,
+      rgba(255, 46, 99, 0.34) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 84% 74%,
+      rgba(8, 217, 214, 0.3) 0%,
+      transparent 46%
+    ),
+    radial-gradient(rgba(13, 2, 33, 0.2) 1.1px, transparent 1.4px);
+  --title-gradient: linear-gradient(0deg, #0d0221, #0d0221);
+}
+
+/* 蛛网 */
+html[data-theme][data-design-theme="spider-verse"] {
+  --pattern: url("/textures/web.svg");
+  --pattern-size: 240px 240px;
+  --pattern-color: rgba(255, 255, 255, 0.05);
+  --pattern-speed: 200s;
+  --pattern-drift-to: 240px 240px;
+}
+
+html[data-theme="light"][data-design-theme="spider-verse"] {
+  --pattern-color: rgba(13, 2, 33, 0.06);
+}
+
+html[data-theme][data-design-theme="spider-verse"] body::before {
+  background-size:
+    auto,
+    auto,
+    7px 7px;
+}
+
+html[data-theme][data-design-theme="spider-verse"] body,
+html[data-theme][data-design-theme="spider-verse"] .theme-toggle {
+  font-family:
+    "Archivo Black", "Arial Black", Impact, "Haettenschweiler",
+    "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  color: #ffffff;
+}
+
+html[data-theme="light"][data-design-theme="spider-verse"] body {
+  color: var(--sv-fg);
+}
+
+html[data-theme][data-design-theme="spider-verse"] .title {
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 2px #0d0221;
+  animation: sv-chromatic 2.6s ease-in-out infinite;
+}
+
+html[data-theme][data-design-theme="spider-verse"] .design-theme-button,
+html[data-theme][data-design-theme="spider-verse"] .theme-toggle,
+html[data-theme][data-design-theme="spider-verse"] .design-theme-list {
+  border-radius: 0;
+  border: 3px solid var(--sv-line);
+  background: var(--control-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 4px 4px 0 var(--sv-line);
+  font-weight: 800;
+}
+
+html[data-theme][data-design-theme="spider-verse"] .design-theme-button:hover,
+html[data-theme][data-design-theme="spider-verse"] .theme-toggle:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--sv-red);
+  background: var(--sv-yellow);
+  color: var(--sv-line);
+  border-color: var(--sv-line);
+}
+
+html[data-theme][data-design-theme="spider-verse"]
+  .design-theme-list
+  [role="option"] {
+  border-radius: 0;
+}
+
+html[data-theme][data-design-theme="spider-verse"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme][data-design-theme="spider-verse"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--sv-red);
+  color: #ffffff;
+}
+
+/* 卡片 = 一格漫画分镜 */
+html[data-theme][data-design-theme="spider-verse"] .card {
+  background: var(--sv-surface);
+  border: 3px solid var(--sv-line);
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 6px 6px 0 var(--sv-line);
+  transform: rotate(-0.6deg);
+  overflow: hidden;
+  transition: all 0.14s cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-theme][data-design-theme="spider-verse"] .card:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+
+/* 卡面 Ben-Day 网点 */
+html[data-theme][data-design-theme="spider-verse"] .card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border-radius: 0;
+  background-image: radial-gradient(
+    rgba(255, 46, 99, 0.55) 1.1px,
+    transparent 1.4px
+  );
+  background-size: 6px 6px;
+  -webkit-mask: linear-gradient(-35deg, #000 0%, transparent 55%);
+  mask: linear-gradient(-35deg, #000 0%, transparent 55%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 悬停时甩出一个拟声词标签 */
+html[data-theme][data-design-theme="spider-verse"] .card::after {
+  content: "THWIP!";
+  position: absolute;
+  top: 10px;
+  right: -130px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--sv-line);
+  background: var(--sv-yellow);
+  border: 2px solid var(--sv-line);
+  transform: rotate(9deg);
+  pointer-events: none;
+  transition: right 0.26s cubic-bezier(0.34, 1.4, 0.4, 1);
+}
+
+html[data-theme][data-design-theme="spider-verse"] .card:hover::after,
+html[data-theme][data-design-theme="spider-verse"] .card:focus::after {
+  right: 10px;
+}
+
+html[data-theme][data-design-theme="spider-verse"] .card h2 {
+  color: var(--sv-fg);
+  font-weight: 900;
+  text-transform: uppercase;
+  text-shadow:
+    -1.5px 0 var(--sv-red),
+    1.5px 0 var(--sv-cyan);
+}
+
+html[data-theme][data-design-theme="spider-verse"] .card p {
+  color: var(--sv-fg-2);
+  font-weight: 600;
+}
+
+html[data-theme][data-design-theme="spider-verse"] .card .single {
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+html[data-theme][data-design-theme="spider-verse"] .card:hover,
+html[data-theme][data-design-theme="spider-verse"] .card:focus {
+  transform: rotate(0deg) translate(-3px, -3px);
+  border-color: var(--sv-line);
+  box-shadow:
+    9px 9px 0 var(--sv-red),
+    14px 14px 0 var(--sv-cyan);
+}
+
+html[data-theme][data-design-theme="spider-verse"] .card:hover h2,
+html[data-theme][data-design-theme="spider-verse"] .card:focus h2 {
+  color: var(--sv-fg);
+  text-shadow:
+    -3px 0 var(--sv-red),
+    3px 0 var(--sv-cyan);
+}
+
+html[data-theme][data-design-theme="spider-verse"] .card:hover p,
+html[data-theme][data-design-theme="spider-verse"] .card:focus p {
+  color: var(--sv-fg);
+}
+
+html[data-theme][data-design-theme="spider-verse"] .beian a {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
+}
+
+html[data-theme="light"][data-design-theme="spider-verse"] .beian a {
+  color: var(--sv-fg-2);
+}
+
+html[data-theme][data-design-theme="spider-verse"] .beian a:hover {
+  color: var(--sv-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme][data-design-theme="spider-verse"] .title {
+    animation: none !important;
+  }
+  html[data-theme][data-design-theme="spider-verse"] .card {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* ═══ 喷射战士 —— 墨迹与斜切 ═══ */
+
+html[data-theme][data-design-theme="splatoon"] {
+  color-scheme: light;
+
+  --sp-pink: #e11d6f;
+  --sp-green: #7fe800;
+  --sp-purple: #6b2fc4;
+  --sp-orange: #ff8a1f;
+  --sp-line: #ffffff;
+  --sp-fg: #1a1030;
+  --sp-fg-2: rgba(26, 16, 48, 0.66);
+  --sp-surface: #ffffff;
+
+  --accent: #ff4d97;
+  --accent-rgb: 255, 77, 151;
+  --accent-2: #7fe800;
+  --accent-3: #6b2fc4;
+  --accent-secondary-rgb: 127, 232, 0;
+
+  --page-gradient: #f6f4fb;
+  --page-texture:
+    radial-gradient(
+      ellipse 42% 30% at 14% 18%,
+      rgba(255, 77, 151, 0.26) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 38% 26% at 88% 34%,
+      rgba(127, 232, 0, 0.24) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 46% 28% at 62% 92%,
+      rgba(107, 47, 196, 0.18) 0%,
+      transparent 70%
+    );
+  --title-gradient: linear-gradient(180deg, #ff4d97 0%, #6b2fc4 100%);
+
+  --control-bg: #ffffff;
+  --control-border: #1a1030;
+  --control-inset: transparent;
+  --control-fg: #1a1030;
+}
+
+html[data-theme="dark"][data-design-theme="splatoon"] {
+  color-scheme: dark;
+
+  --sp-line: #1a1030;
+  --sp-fg: #ffffff;
+  --sp-fg-2: rgba(255, 255, 255, 0.7);
+  --sp-surface: #241645;
+
+  --page-gradient: #150c2c;
+  --page-texture:
+    radial-gradient(
+      ellipse 42% 30% at 14% 18%,
+      rgba(255, 77, 151, 0.22) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 38% 26% at 88% 34%,
+      rgba(127, 232, 0, 0.18) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 46% 28% at 62% 92%,
+      rgba(107, 47, 196, 0.28) 0%,
+      transparent 70%
+    );
+
+  --control-bg: #241645;
+  --control-border: #ffffff;
+  --control-fg: #ffffff;
+}
+
+/* 墨渍 */
+html[data-theme][data-design-theme="splatoon"] {
+  --pattern: url("/textures/splat.svg");
+  --pattern-size: 400px 400px;
+  --pattern-color: rgba(107, 47, 196, 0.055);
+  --pattern-speed: 160s;
+  --pattern-drift-to: 400px 400px;
+}
+
+html[data-theme="dark"][data-design-theme="splatoon"] {
+  --pattern-color: rgba(255, 255, 255, 0.05);
+}
+
+html[data-theme][data-design-theme="splatoon"] body,
+html[data-theme][data-design-theme="splatoon"] .theme-toggle {
+  font-family:
+    "Arial Rounded MT Bold", ui-rounded, "M PLUS Rounded 1c", Quicksand,
+    "Hiragino Maru Gothic ProN", "Yuanti SC", "Microsoft YaHei UI", sans-serif;
+  color: var(--sp-fg);
+  font-weight: 700;
+}
+
+html[data-theme][data-design-theme="splatoon"] .title {
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 5px 0 rgba(26, 16, 48, 0.35));
+}
+
+html[data-theme][data-design-theme="splatoon"] .design-theme-button,
+html[data-theme][data-design-theme="splatoon"] .theme-toggle,
+html[data-theme][data-design-theme="splatoon"] .design-theme-list {
+  border-radius: 10px;
+  border: 3px solid var(--control-border);
+  background: var(--control-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 4px 0 rgba(26, 16, 48, 0.3);
+  font-weight: 800;
+}
+
+html[data-theme][data-design-theme="splatoon"] .design-theme-button:hover,
+html[data-theme][data-design-theme="splatoon"] .theme-toggle:hover {
+  transform: translateY(-2px);
+  background: var(--sp-pink);
+  color: #ffffff;
+  border-color: var(--control-border);
+  box-shadow: 0 6px 0 rgba(26, 16, 48, 0.35);
+}
+
+html[data-theme][data-design-theme="splatoon"]
+  .design-theme-list
+  [role="option"] {
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+html[data-theme][data-design-theme="splatoon"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme][data-design-theme="splatoon"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--sp-green);
+  color: #1a1030;
+}
+
+/* 斜切色块 + 粗白边，内容反向修正 */
+/* 阵营色块轮换 */
+html[data-theme][data-design-theme="splatoon"] .grid .card:nth-child(4n + 1) {
+  background: var(--sp-pink);
+}
+
+html[data-theme][data-design-theme="splatoon"] .grid .card:nth-child(4n + 2) {
+  background: var(--sp-green);
+}
+
+html[data-theme][data-design-theme="splatoon"] .grid .card:nth-child(4n + 3) {
+  background: var(--sp-purple);
+}
+
+html[data-theme][data-design-theme="splatoon"] .grid .card:nth-child(4n + 4) {
+  background: var(--sp-orange);
+}
+
+/* 溅开的墨点用白色，落在任何阵营色上都成立 */
+html[data-theme][data-design-theme="splatoon"] .card::after,
+html[data-theme][data-design-theme="splatoon"]
+  .grid
+  .card:nth-child(even)::after {
+  background: #ffffff;
+  opacity: 0.35;
+}
+
+html[data-theme][data-design-theme="splatoon"] .card {
+  background: var(--sp-surface);
+  border: 4px solid var(--sp-line);
+  border-radius: 10px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 6px 0 rgba(26, 16, 48, 0.28);
+  transform: skewX(-4deg);
+  overflow: hidden;
+  transition: all 0.16s cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-theme][data-design-theme="splatoon"] .card > * {
+  transform: skewX(4deg);
+}
+
+html[data-theme][data-design-theme="splatoon"] .card::before {
+  display: none;
+}
+
+/* 角落墨渍 */
+html[data-theme][data-design-theme="splatoon"] .card::after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  width: 62px;
+  height: 62px;
+  background: var(--sp-pink);
+  border-radius: 62% 38% 45% 55% / 48% 58% 42% 52%;
+  opacity: 0.28;
+  pointer-events: none;
+  transition: all 0.16s cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-theme][data-design-theme="splatoon"]
+  .grid
+  .card:nth-child(even)::after {
+  background: var(--sp-green);
+}
+
+html[data-theme][data-design-theme="splatoon"] .card h2 {
+  color: #ffffff;
+  font-weight: 900;
+  font-style: italic;
+  text-shadow: 0 2px 0 rgba(26, 16, 48, 0.3);
+}
+
+html[data-theme][data-design-theme="splatoon"] .card p {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+html[data-theme][data-design-theme="splatoon"] .card .single {
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+html[data-theme][data-design-theme="splatoon"] .card:hover,
+html[data-theme][data-design-theme="splatoon"] .card:focus {
+  transform: skewX(-4deg) translateY(-4px);
+  border-color: var(--sp-line);
+  box-shadow: 0 10px 0 rgba(26, 16, 48, 0.32);
+}
+
+html[data-theme][data-design-theme="splatoon"] .card:hover::after,
+html[data-theme][data-design-theme="splatoon"] .card:focus::after {
+  transform: scale(2.4);
+  opacity: 0.42;
+}
+
+html[data-theme][data-design-theme="splatoon"] .card:hover p,
+html[data-theme][data-design-theme="splatoon"] .card:focus p {
+  color: #ffffff;
+}
+
+/* 亮绿和亮橙上白字读不清，这两格换深色 */
+html[data-theme][data-design-theme="splatoon"] .grid .card:nth-child(4n + 2) h2,
+html[data-theme][data-design-theme="splatoon"] .grid .card:nth-child(4n + 2) p,
+html[data-theme][data-design-theme="splatoon"] .grid .card:nth-child(4n + 4) h2,
+html[data-theme][data-design-theme="splatoon"] .grid .card:nth-child(4n + 4) p,
+html[data-theme][data-design-theme="splatoon"]
+  .grid
+  .card:nth-child(4n + 2):hover
+  h2,
+html[data-theme][data-design-theme="splatoon"]
+  .grid
+  .card:nth-child(4n + 2):hover
+  p,
+html[data-theme][data-design-theme="splatoon"]
+  .grid
+  .card:nth-child(4n + 4):hover
+  h2,
+html[data-theme][data-design-theme="splatoon"]
+  .grid
+  .card:nth-child(4n + 4):hover
+  p {
+  color: #1a1030;
+  text-shadow: none;
+}
+
+html[data-theme][data-design-theme="splatoon"] .beian a {
+  color: var(--sp-fg-2);
+  font-weight: 700;
+}
+
+html[data-theme][data-design-theme="splatoon"] .beian a:hover {
+  color: var(--sp-pink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme][data-design-theme="splatoon"] .card,
+  html[data-theme][data-design-theme="splatoon"] .card::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══ 鬼灭之刃 —— 市松纹与炎之呼吸 ═══ */
+
+html[data-theme][data-design-theme="demon-slayer"] {
+  color-scheme: light;
+
+  --ds-ink: #14100d;
+  --ds-green: #1f4d3d;
+  --ds-flame-1: #d93b0f;
+  --ds-flame-2: #f5a623;
+  --ds-pink: #e0789b;
+
+  --ds-surface: #f8f3e9;
+  --ds-fg: #14100d;
+  --ds-fg-2: #5a5045;
+  --ds-fg-3: #6f6558;
+  --ds-line: rgba(20, 16, 13, 0.24);
+
+  --accent: #d93b0f;
+  --accent-rgb: 217, 59, 15;
+  --accent-2: #f5a623;
+  --accent-3: #1f4d3d;
+  --accent-secondary-rgb: 245, 166, 35;
+
+  --page-gradient: #efe7d8;
+  /* 底纹交给 --pattern 那层的麻叶纹，这里不再叠 */
+  --page-texture: none;
+  --title-gradient: linear-gradient(
+    180deg,
+    #f5a623 0%,
+    #d93b0f 62%,
+    #7a1a05 100%
+  );
+
+  --control-bg: rgba(248, 243, 233, 0.94);
+  --control-border: rgba(20, 16, 13, 0.34);
+  --control-inset: transparent;
+  --control-fg: #14100d;
+}
+
+html[data-theme="dark"][data-design-theme="demon-slayer"] {
+  color-scheme: dark;
+
+  --ds-surface: #191310;
+  --ds-fg: #f0e7d8;
+  --ds-fg-2: rgba(240, 231, 216, 0.66);
+  --ds-fg-3: rgba(240, 231, 216, 0.58);
+  --ds-line: rgba(245, 166, 35, 0.26);
+
+  --accent: #f5a623;
+  --accent-rgb: 245, 166, 35;
+  --accent-2: #d93b0f;
+  --accent-secondary-rgb: 217, 59, 15;
+
+  /* 脚下燃着的炎 */
+  --page-gradient: radial-gradient(
+    ellipse 130% 62% at 50% 120%,
+    #7a2407 0%,
+    #2c1006 34%,
+    #0f0c0a 70%
+  );
+  --page-texture: none;
+
+  --control-bg: rgba(25, 19, 16, 0.94);
+  --control-border: rgba(245, 166, 35, 0.34);
+  --control-fg: #f0e7d8;
+}
+
+/* 麻叶纹 */
+html[data-theme][data-design-theme="demon-slayer"] {
+  --pattern: url("/textures/asanoha.svg");
+  --pattern-size: 78px 45.033px;
+  --pattern-color: rgba(31, 77, 61, 0.07);
+  --pattern-speed: 180s;
+  --pattern-drift-to: 156px 90.066px;
+}
+
+html[data-theme="dark"][data-design-theme="demon-slayer"] {
+  --pattern-color: rgba(245, 166, 35, 0.055);
+}
+
+html[data-theme][data-design-theme="demon-slayer"] body,
+html[data-theme][data-design-theme="demon-slayer"] .theme-toggle {
+  font-family:
+    "Hiragino Sans", "Noto Sans JP", "Source Han Sans SC", "PingFang SC",
+    "Microsoft YaHei UI", sans-serif;
+  color: var(--ds-fg);
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .title {
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  position: relative;
+  margin-bottom: 2rem;
+  filter: drop-shadow(0 0 16px rgba(217, 59, 15, 0.4));
+}
+
+/* 标题下的市松纹带 */
+html[data-theme][data-design-theme="demon-slayer"] .title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.5em;
+  height: 10px;
+  background: repeating-conic-gradient(
+    var(--ds-green) 0% 25%,
+    var(--ds-ink) 0% 50%
+  );
+  background-size: 10px 10px;
+  opacity: 0.9;
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .design-theme-button,
+html[data-theme][data-design-theme="demon-slayer"] .theme-toggle,
+html[data-theme][data-design-theme="demon-slayer"] .design-theme-list {
+  border-radius: 0;
+  border: 2px solid var(--control-border);
+  background: var(--control-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  font-weight: 700;
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .design-theme-button:hover,
+html[data-theme][data-design-theme="demon-slayer"] .theme-toggle:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--ds-flame-1);
+  color: var(--ds-flame-1);
+}
+
+html[data-theme][data-design-theme="demon-slayer"]
+  .design-theme-list
+  [role="option"] {
+  border-radius: 0;
+}
+
+html[data-theme][data-design-theme="demon-slayer"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme][data-design-theme="demon-slayer"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: linear-gradient(90deg, var(--ds-flame-1), var(--ds-flame-2));
+  color: #ffffff;
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .card {
+  background: var(--ds-surface);
+  border: 2px solid var(--ds-line);
+  border-radius: 0;
+  padding-left: calc(1.5rem + 14px);
+  overflow: hidden;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 左侧市松纹条 —— 炭治郎的羽织 */
+html[data-theme][data-design-theme="demon-slayer"] .card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14px;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: repeating-conic-gradient(
+    var(--ds-green) 0% 25%,
+    var(--ds-ink) 0% 50%
+  );
+  background-size: 14px 14px;
+  -webkit-mask: none;
+  mask: none;
+  opacity: 1;
+}
+
+/* 祢豆子的粉，与炎柱的橙 */
+html[data-theme][data-design-theme="demon-slayer"]
+  .grid
+  .card:nth-child(3n + 2)::before {
+  background: repeating-conic-gradient(
+    var(--ds-pink) 0% 25%,
+    var(--ds-ink) 0% 50%
+  );
+  background-size: 14px 14px;
+}
+
+html[data-theme][data-design-theme="demon-slayer"]
+  .grid
+  .card:nth-child(3n + 3)::before {
+  background: repeating-conic-gradient(
+    var(--ds-flame-2) 0% 25%,
+    var(--ds-flame-1) 0% 50%
+  );
+  background-size: 14px 14px;
+}
+
+/* 悬停时自下而上升起的炎 */
+html[data-theme][data-design-theme="demon-slayer"] .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(217, 59, 15, 0.62) 0%,
+    rgba(245, 166, 35, 0.3) 20%,
+    rgba(245, 166, 35, 0.08) 42%,
+    transparent 64%
+  );
+  opacity: 0;
+  transform: translateY(28%);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .card:hover::after,
+html[data-theme][data-design-theme="demon-slayer"] .card:focus::after {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .card h2 {
+  color: var(--ds-fg);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .card p {
+  color: var(--ds-fg-2);
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .card .single {
+  color: var(--ds-fg-3);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 0.78rem;
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .card:hover,
+html[data-theme][data-design-theme="demon-slayer"] .card:focus {
+  transform: none;
+  border-color: var(--ds-flame-1);
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .card:hover h2,
+html[data-theme][data-design-theme="demon-slayer"] .card:focus h2 {
+  color: var(--ds-flame-1);
+}
+
+html[data-theme="dark"][data-design-theme="demon-slayer"] .card:hover h2,
+html[data-theme="dark"][data-design-theme="demon-slayer"] .card:focus h2 {
+  color: var(--ds-flame-2);
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .card:hover p,
+html[data-theme][data-design-theme="demon-slayer"] .card:focus p {
+  color: var(--ds-fg);
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .beian a {
+  color: var(--ds-fg-3);
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .beian a:hover {
+  color: var(--ds-flame-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme][data-design-theme="demon-slayer"] .card,
+  html[data-theme][data-design-theme="demon-slayer"] .card::after {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* ═══ 下拉菜单一律不透明 ═══
+   没有 backdrop-filter 的主题，半透明面板会把背后的标题和卡片透出来 ——
+   即便只有 4%，浅色文字压在近黑面板上也看得见。带毛玻璃的主题不在此列，
+   模糊本身已经把背后的内容打散了。 */
+
+html[data-theme][data-design-theme="terminal"] .design-theme-list {
+  background: #282a36;
+}
+
+html[data-theme][data-design-theme="cyberpunk"] .design-theme-list {
+  background: #060608;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="dark"][data-design-theme="minecraft"] .design-theme-list {
+  background: #1e1e1e;
+}
+
+html[data-theme="light"][data-design-theme="minecraft"] .design-theme-list {
+  background: #d2d2d2;
+}
+
+html[data-theme][data-design-theme="demon-slayer"] .design-theme-list {
+  background: #f8f3e9;
+}
+
+html[data-theme="dark"][data-design-theme="demon-slayer"] .design-theme-list {
+  background: #191310;
+}
+
+/* ═══ 蓝图 —— 工程图纸 ═══ */
+
+html[data-theme][data-design-theme="blueprint"] {
+  color-scheme: dark;
+
+  --bp-paper: #103a63;
+  --bp-panel: rgba(6, 30, 55, 0.5);
+  --bp-line: rgba(214, 235, 255, 0.15);
+  --bp-line-2: rgba(214, 235, 255, 0.3);
+  --bp-fg: #e8f2ff;
+  --bp-fg-2: rgba(232, 242, 255, 0.7);
+  --bp-fg-3: rgba(232, 242, 255, 0.68);
+  --bp-mark: #ffcf4d;
+
+  --accent: #ffcf4d;
+  --accent-rgb: 255, 207, 77;
+  --accent-2: #d6ebff;
+  --accent-3: #7fd4ff;
+  --accent-secondary-rgb: 127, 212, 255;
+
+  --page-gradient: var(--bp-paper);
+  /* 细网格 20px 套粗网格 100px，再压一层暗角，像晒图纸的边缘 */
+  --page-texture:
+    radial-gradient(
+      ellipse at 50% 42%,
+      transparent 45%,
+      rgba(0, 0, 0, 0.32) 100%
+    ),
+    linear-gradient(var(--bp-line-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-line-2) 1px, transparent 1px),
+    linear-gradient(var(--bp-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-line) 1px, transparent 1px);
+  --title-gradient: linear-gradient(180deg, #ffffff 0%, #cfe6ff 100%);
+
+  --control-bg: rgba(8, 34, 60, 0.94);
+  --control-border: var(--bp-line-2);
+  --control-inset: transparent;
+  --control-fg: var(--bp-fg);
+}
+
+html[data-theme="light"][data-design-theme="blueprint"] {
+  color-scheme: light;
+
+  --bp-paper: #f1f5fa;
+  --bp-panel: rgba(255, 255, 255, 0.66);
+  --bp-line: rgba(20, 68, 124, 0.14);
+  --bp-line-2: rgba(20, 68, 124, 0.28);
+  --bp-fg: #10314f;
+  --bp-fg-2: rgba(16, 49, 79, 0.72);
+  --bp-fg-3: rgba(16, 49, 79, 0.7);
+  --bp-mark: #b45309;
+
+  --accent: #b45309;
+  --accent-rgb: 180, 83, 9;
+  --accent-2: #10314f;
+  --accent-3: #1e5aa8;
+  --accent-secondary-rgb: 30, 90, 168;
+
+  --page-texture:
+    radial-gradient(
+      ellipse at 50% 42%,
+      transparent 52%,
+      rgba(20, 68, 124, 0.12) 100%
+    ),
+    linear-gradient(var(--bp-line-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-line-2) 1px, transparent 1px),
+    linear-gradient(var(--bp-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-line) 1px, transparent 1px);
+  --title-gradient: linear-gradient(180deg, #10314f 0%, #1e5aa8 100%);
+
+  --control-bg: rgba(255, 255, 255, 0.92);
+  --control-fg: var(--bp-fg);
+}
+
+html[data-theme][data-design-theme="blueprint"] body::before {
+  background-size:
+    auto,
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+}
+
+html[data-theme][data-design-theme="blueprint"] body,
+html[data-theme][data-design-theme="blueprint"] .theme-toggle {
+  font-family:
+    "Roboto Mono", ui-monospace, "JetBrains Mono", Consolas, "Courier New",
+    monospace;
+  color: var(--bp-fg);
+  letter-spacing: 0.02em;
+}
+
+html[data-theme][data-design-theme="blueprint"] .title {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+/* 图纸标题栏的双线 */
+html[data-theme][data-design-theme="blueprint"] .title::after {
+  content: "";
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: -0.55em;
+  height: 5px;
+  border-top: 1px solid var(--bp-line-2);
+  border-bottom: 3px solid var(--bp-line-2);
+}
+
+html[data-theme][data-design-theme="blueprint"] .design-theme-button,
+html[data-theme][data-design-theme="blueprint"] .theme-toggle,
+html[data-theme][data-design-theme="blueprint"] .design-theme-list {
+  border-radius: 0;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+html[data-theme][data-design-theme="blueprint"] .design-theme-button:hover,
+html[data-theme][data-design-theme="blueprint"] .theme-toggle:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--bp-mark);
+  color: var(--bp-mark);
+}
+
+html[data-theme][data-design-theme="blueprint"]
+  .design-theme-list
+  [role="option"] {
+  border-radius: 0;
+}
+
+html[data-theme][data-design-theme="blueprint"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme][data-design-theme="blueprint"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  background: var(--bp-mark);
+  color: #08223c;
+}
+
+html[data-theme="light"][data-design-theme="blueprint"]
+  .design-theme-list
+  [role="option"]:hover,
+html[data-theme="light"][data-design-theme="blueprint"]
+  .design-theme-list
+  [role="option"][aria-selected="true"] {
+  color: #ffffff;
+}
+
+/* 卡片 = 图纸上的一个零件框，底色半透明让网格透出来 */
+html[data-theme][data-design-theme="blueprint"] .grid {
+  counter-reset: bp-part;
+}
+
+html[data-theme][data-design-theme="blueprint"] .card {
+  background: var(--bp-panel);
+  border: 1px solid var(--bp-line-2);
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transform: none;
+  padding-top: 2rem;
+  transition: all 0.18s ease;
+}
+
+/* 四角的定位角标 */
+html[data-theme][data-design-theme="blueprint"] .card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 5px;
+  padding: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--bp-fg), var(--bp-fg)) top left / 9px 1px no-repeat,
+    linear-gradient(var(--bp-fg), var(--bp-fg)) top left / 1px 9px no-repeat,
+    linear-gradient(var(--bp-fg), var(--bp-fg)) top right / 9px 1px no-repeat,
+    linear-gradient(var(--bp-fg), var(--bp-fg)) top right / 1px 9px no-repeat,
+    linear-gradient(var(--bp-fg), var(--bp-fg)) bottom left / 9px 1px no-repeat,
+    linear-gradient(var(--bp-fg), var(--bp-fg)) bottom left / 1px 9px no-repeat,
+    linear-gradient(var(--bp-fg), var(--bp-fg)) bottom right / 9px 1px no-repeat,
+    linear-gradient(var(--bp-fg), var(--bp-fg)) bottom right / 1px 9px no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  opacity: 0.32;
+  pointer-events: none;
+  transition: all 0.18s ease;
+}
+
+/* 图号 */
+html[data-theme][data-design-theme="blueprint"] .card::after {
+  counter-increment: bp-part;
+  content: "NO." counter(bp-part, decimal-leading-zero);
+  position: absolute;
+  top: 9px;
+  right: 14px;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--bp-fg-3);
+  pointer-events: none;
+  transition: color 0.18s ease;
+}
+
+html[data-theme][data-design-theme="blueprint"] .card h2 {
+  color: var(--bp-fg);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 1.1rem;
+}
+
+html[data-theme][data-design-theme="blueprint"] .card p {
+  color: var(--bp-fg-2);
+}
+
+html[data-theme][data-design-theme="blueprint"] .card .single {
+  color: var(--bp-fg-3);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+}
+
+html[data-theme][data-design-theme="blueprint"] .card:hover,
+html[data-theme][data-design-theme="blueprint"] .card:focus {
+  transform: none;
+  border-color: var(--bp-mark);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.25);
+}
+
+html[data-theme][data-design-theme="blueprint"] .card:hover::before,
+html[data-theme][data-design-theme="blueprint"] .card:focus::before {
+  opacity: 1;
+  background:
+    linear-gradient(var(--bp-mark), var(--bp-mark)) top left / 9px 1px no-repeat,
+    linear-gradient(var(--bp-mark), var(--bp-mark)) top left / 1px 9px no-repeat,
+    linear-gradient(var(--bp-mark), var(--bp-mark)) top right / 9px 1px
+      no-repeat,
+    linear-gradient(var(--bp-mark), var(--bp-mark)) top right / 1px 9px
+      no-repeat,
+    linear-gradient(var(--bp-mark), var(--bp-mark)) bottom left / 9px 1px
+      no-repeat,
+    linear-gradient(var(--bp-mark), var(--bp-mark)) bottom left / 1px 9px
+      no-repeat,
+    linear-gradient(var(--bp-mark), var(--bp-mark)) bottom right / 9px 1px
+      no-repeat,
+    linear-gradient(var(--bp-mark), var(--bp-mark)) bottom right / 1px 9px
+      no-repeat;
+}
+
+html[data-theme][data-design-theme="blueprint"] .card:hover::after,
+html[data-theme][data-design-theme="blueprint"] .card:focus::after {
+  color: var(--bp-mark);
+}
+
+html[data-theme][data-design-theme="blueprint"] .card:hover h2,
+html[data-theme][data-design-theme="blueprint"] .card:focus h2 {
+  color: var(--bp-mark);
+}
+
+html[data-theme][data-design-theme="blueprint"] .card:hover p,
+html[data-theme][data-design-theme="blueprint"] .card:focus p {
+  color: var(--bp-fg);
+}
+
+html[data-theme][data-design-theme="blueprint"] .beian a {
+  color: var(--bp-fg-3);
+  letter-spacing: 0.04em;
+}
+
+html[data-theme][data-design-theme="blueprint"] .beian a:hover {
+  color: var(--bp-mark);
 }

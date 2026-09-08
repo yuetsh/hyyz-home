@@ -1,20 +1,28 @@
 const DESIGN_THEMES = [
   "fluent",
   "material-you",
+  "liquid-glass",
+  "nord",
+  "e-ink",
+  "blueprint",
+  "neo-brutalism",
+  "vaporwave",
+  "spider-verse",
   "terminal",
   "cyberpunk",
-  "nord",
-  "animal-crossing",
-  "minecraft",
-  "persona-5",
-  "nier-automata",
-  "monogatari",
   "fallout",
+  "minecraft",
+  "animal-crossing",
+  "splatoon",
+  "persona-5",
+  "demon-slayer",
+  "monogatari",
 ]
 const FORCED_DARK_DESIGN_THEMES = new Set([
   "terminal",
   "cyberpunk",
   "persona-5",
+  "vaporwave",
 ])
 const THEME_BEFORE_FORCED_KEY = "themeBeforeForcedDark"
 
@@ -117,6 +125,9 @@ export function setDesignThemeMenuOpen({
   designThemeList.hidden = !open
   if (open) {
     designThemeList.focus()
+    designThemeList
+      .querySelector('[role="option"][aria-selected="true"]')
+      ?.scrollIntoView({ block: "nearest" })
   }
 }
 
